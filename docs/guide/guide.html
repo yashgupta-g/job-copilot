@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Copilot: architecture and flow guide</title>
+<style>
+@page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+:root {
+  --ink: #0b0b0c; --body: #3b3b40; --muted: #6b6b73; --line: rgba(11, 11, 12, 0.10);
+  --soft: #f4f4f7; --accent: #2e4bf5; --accent-soft: #eef1ff; --accent-ink: #1a2cc4;
+  --warm: #fff5e6; --warm-ink: #8a4b0f; --ok: #e8f5ee; --ok-ink: #1e6b45; --wait: #f3f3f6;
+}
+* { box-sizing: border-box; }
+html { font: 9.6pt/1.5 -apple-system, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif; color: var(--body);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+h1, h2, h3, h4 { color: var(--ink); margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 19pt; margin-bottom: 2mm; }
+h3 { font-size: 11.5pt; margin: 6mm 0 2mm; }
+h4 { font-size: 10pt; margin: 4mm 0 1mm; }
+p { margin: 0 0 2.2mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5mm; }
+li { margin: 0.6mm 0; }
+code, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 8.4pt; }
+code { background: var(--soft); border-radius: 3px; padding: 0 3px; color: var(--ink); }
+b, strong { color: var(--ink); }
+
+.chapter { break-before: page; }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1mm; }
+.lead { font-size: 11pt; color: var(--body); margin-bottom: 5mm; max-width: 165mm; }
+.tag { display: inline-block; font-size: 7.4pt; font-weight: 600; border-radius: 99px; padding: 0.2mm 2mm; vertical-align: 1px; }
+.fact { background: var(--ok); color: var(--ok-ink); }
+.assume { background: var(--warm); color: var(--warm-ink); }
+.next { background: var(--accent-soft); color: var(--accent-ink); }
+
+figure { margin: 3mm 0 5mm; break-inside: avoid; border: 1px solid var(--line); border-radius: 3mm; padding: 4mm; background: #fff; }
+figure .diagram { display: flex; justify-content: center; }
+figure .diagram svg { max-width: 100% !important; height: auto; }
+figure.tall .diagram svg { max-height: 200mm; }
+figure.mid .diagram svg { max-height: 140mm; }
+figure.short .diagram svg { max-height: 95mm; }
+figure.small .diagram svg { max-height: 70mm; }
+figcaption { font-size: 8pt; color: var(--muted); margin-top: 2.5mm; border-top: 1px solid var(--line); padding-top: 2mm; }
+figcaption b { color: var(--ink); }
+
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.6pt; break-inside: auto; }
+th { text-align: left; font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700;
+  border-bottom: 1.5px solid var(--ink); padding: 1.5mm 2mm; }
+td { border-bottom: 1px solid var(--line); padding: 1.6mm 2mm; vertical-align: top; }
+tr { break-inside: avoid; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.box { border-radius: 3mm; padding: 3.5mm 4mm; background: var(--soft); break-inside: avoid; margin-bottom: 4mm; }
+.box.blue { background: var(--accent-soft); }
+.box.warm { background: var(--warm); }
+.box h4 { margin-top: 0; }
+
+.split { display: grid; grid-template-columns: 80mm 1fr; gap: 6mm; align-items: start; }
+.split > figure { margin-top: 0; }
+.ladder { display: grid; grid-template-columns: 1fr 5mm 1.25fr 5mm 1fr 5mm 1fr; align-items: stretch; font-size: 8.4pt; }
+.ladder .step { background: var(--soft); border-radius: 2.5mm; padding: 2.5mm 3mm; }
+.ladder .step b { display: block; margin-bottom: 0.8mm; }
+.ladder .step i { font-style: normal; color: var(--body); }
+.ladder .num { display: inline-grid; place-items: center; width: 4.6mm; height: 4.6mm; border-radius: 99px; background: var(--accent); color: #fff; font-size: 7.4pt; font-weight: 700; margin-bottom: 1.2mm; }
+.ladder ol { margin: 0; padding-left: 4mm; }
+.ladder .arr { display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.cmd td:first-child { white-space: nowrap; font-weight: 700; color: var(--ink); width: 22%; }
+
+/* ---------- cover ---------- */
+.cover { height: 265mm; display: flex; flex-direction: column; }
+.cover .brand { display: flex; align-items: center; gap: 3mm; }
+.cover .logo { width: 11mm; height: 11mm; border-radius: 3mm; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15pt; }
+.cover h1 { font-size: 34pt; line-height: 1.05; margin: 30mm 0 4mm; }
+.cover .sub { font-size: 13pt; color: var(--body); max-width: 150mm; }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; margin: 12mm 0 10mm; }
+.stat { background: var(--soft); border-radius: 3mm; padding: 3.5mm; }
+.stat b { display: block; font-size: 17pt; line-height: 1.1; }
+.stat span { font-size: 7.8pt; color: var(--muted); }
+.toc { columns: 2; column-gap: 10mm; font-size: 9.5pt; margin-top: 2mm; }
+.toc div { display: flex; gap: 3mm; padding: 1.4mm 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.toc div span:first-child { color: var(--accent); font-weight: 700; width: 6mm; }
+.cover .foot { margin-top: auto; font-size: 8.2pt; color: var(--muted); display: flex; justify-content: space-between; }
+
+/* ---------- hand-built system map ---------- */
+.arch { display: grid; grid-template-columns: 1fr 8mm 1.35fr 8mm 0.85fr 8mm 0.95fr; align-items: stretch; font-size: 7.9pt; }
+.arch .col { border-radius: 3mm; padding: 2.5mm; background: var(--soft); display: flex; flex-direction: column; gap: 1.8mm; }
+.arch .col.engine { background: var(--accent-soft); }
+.arch .col.store { background: var(--warm); }
+.arch .col-h { font-size: 7.2pt; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.arch .engine .col-h { color: var(--accent-ink); }
+.arch .store .col-h { color: var(--warm-ink); }
+.arch .n { background: #fff; border: 1px solid var(--line); border-radius: 2mm; padding: 1.6mm 2mm; line-height: 1.3; }
+.arch .n b { display: block; font-size: 8.3pt; }
+.arch .n i { font-style: normal; color: var(--muted); font-size: 7.2pt; }
+.arch .pipe { display: flex; flex-direction: column; gap: 0.8mm; }
+.arch .pipe .n { border-left: 2.5px solid var(--accent); }
+.arch .down { text-align: center; color: var(--accent); font-size: 8pt; line-height: 1; }
+.arch .arr { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13pt; }
+
+/* ---------- funnel ---------- */
+.funnel { display: flex; flex-direction: column; gap: 1.6mm; }
+.funnel .row { display: grid; grid-template-columns: 52mm 1fr; align-items: center; gap: 3mm; font-size: 8.6pt; }
+.funnel .bar { height: 7mm; border-radius: 2mm; background: var(--accent); color: #fff; display: flex; align-items: center; padding: 0 2.5mm; font-weight: 700; font-size: 8.4pt; white-space: nowrap; }
+.funnel .bar.light { background: #8ea0ff; }
+.funnel .bar.future { background: #fff; color: var(--muted); border: 1.5px dashed #b8bccb; font-weight: 600; }
+
+/* ---------- phase track ---------- */
+.track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+.phase { border-radius: 2.5mm; padding: 2.5mm 3mm; font-size: 8.2pt; break-inside: avoid; border: 1px solid var(--line); }
+.phase b { display: block; font-size: 8.8pt; }
+.phase.done { background: var(--ok); }
+.phase.now { background: var(--accent-soft); border: 1.5px solid var(--accent); }
+.phase.todo { background: #fff; border-style: dashed; }
+.phase.hold { background: var(--wait); color: var(--muted); }
+.legend { display: flex; gap: 4mm; font-size: 7.8pt; color: var(--muted); margin: 2mm 0 0; }
+.legend span::before { content: ""; display: inline-block; width: 3mm; height: 3mm; border-radius: 1mm; margin-right: 1.2mm; vertical-align: -0.4mm; }
+.legend .l-done::before { background: var(--ok); } .legend .l-now::before { background: var(--accent-soft); border: 1px solid var(--accent); }
+.legend .l-todo::before { border: 1px dashed #999; } .legend .l-hold::before { background: var(--wait); }
+
+.tree { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 7.9pt; line-height: 1.45; background: var(--soft); border-radius: 3mm; padding: 3.5mm 4mm; white-space: pre; break-inside: avoid; color: var(--ink); }
+.tree .c { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ======================================================= COVER -->
+<section class="cover">
+  <div class="brand"><div class="logo">J</div><div><b style="color:var(--ink)">Job Copilot</b><br><span style="color:var(--muted);font-size:8.5pt">personal job-hunt platform</span></div></div>
+  <h1>Architecture<br>and flow guide</h1>
+  <p class="sub">How the platform works end to end: where every piece of data comes from, how fetching runs, how things are saved, and where the next phases plug in.</p>
+  <div class="stats">
+    <div class="stat"><b>16</b><span>job sources</span></div>
+    <div class="stat"><b>927</b><span>companies (914 watched)</span></div>
+    <div class="stat"><b>11,450</b><span>open jobs (2,070 in India)</span></div>
+    <div class="stat"><b>418</b><span>fit your preferences</span></div>
+    <div class="stat"><b>1,417</b><span>contacts</span></div>
+  </div>
+  <div class="eyebrow">Contents</div>
+  <div class="toc">
+    <div><span>1</span>The big picture</div>
+    <div><span>2</span>Repo map</div>
+    <div><span>3</span>Where jobs come from</div>
+    <div><span>4</span>The fetch flow</div>
+    <div><span>5</span>Ingest: save, merge, close</div>
+    <div><span>6</span>Tags, preference filter, funnel</div>
+    <div><span>7</span>Your own data</div>
+    <div><span>8</span>The Chrome extension</div>
+    <div><span>9</span>Contacts and email finder</div>
+    <div><span>10</span>Data model</div>
+    <div><span>11</span>API, guardrails, commands</div>
+    <div><span>12</span>Status: done and pending</div>
+    <div><span>13</span>How the next phases fit</div>
+    <div><span>14</span>Ideas and known gaps</div>
+  </div>
+  <div class="foot"><span>Snapshot 21 Dec 2026. Numbers read from the live API that day <span class="tag fact">Fact</span>; guesses marked <span class="tag assume">Assumption</span></span><span>Source: docs/guide/guide.html</span></div>
+</section>
+
+<!-- ======================================================= 1 -->
+<section class="chapter">
+  <div class="eyebrow">1 · The big picture</div>
+  <h2>One platform, four layers</h2>
+  <p class="lead">Data flows left to right: <b>sources</b> are read by the <b>engine</b>, saved in <b>storage</b>, and shown on your <b>screens</b>. The engine runs on its own clock, so new jobs appear without you doing anything. You always click Submit.</p>
+
+  <figure>
+    <div class="arch">
+      <div class="col">
+        <div class="col-h">Sources</div>
+        <div class="n"><b>Company job boards</b><i>Greenhouse, Lever, Ashby, Workday (JSON); Keka, Zoho Recruit, Freshteam (career pages)</i></div>
+        <div class="n"><b>Y Combinator</b><i>company list, job pages, each startup's own board</i></div>
+        <div class="n"><b>Remote boards</b><i>Himalayas, Jobicy, Remote OK, Remotive, We Work Remotely, Working Nomads, HN Who is hiring</i></div>
+        <div class="n"><b>Page you are viewing</b><i>LinkedIn, Naukri, any site, via the extension</i></div>
+        <div class="n"><b>Your files</b><i>resume, preferences, answers, companies (.yaml), Connections.csv</i></div>
+      </div>
+      <div class="arr">→</div>
+      <div class="col engine">
+        <div class="col-h">Engine (Docker)</div>
+        <div class="n"><b>beat</b><i>the clock: queues tasks on a schedule</i></div>
+        <div class="down">↓ via Redis queue</div>
+        <div class="n"><b>worker</b><i>runs fetch tasks in the background</i></div>
+        <div class="n"><b>api :8010</b><i>FastAPI: every read and write for web + extension</i></div>
+        <div class="down">↓ both feed the same pipeline</div>
+        <div class="pipe">
+          <div class="n"><b>1 Fetch</b><i>sources/*.py → list of postings</i></div>
+          <div class="n"><b>2 Ingest</b><i>update, merge duplicates, close gone jobs</i></div>
+          <div class="n"><b>3 Classify + prefilter</b><i>role, level, location; fits you? (free)</i></div>
+          <div class="n"><b>4 Contacts</b><i>HR emails in posts, YC founders</i></div>
+          <div class="n"><b>5 Claude score</b><i>fit 0-100 vs your resume facts (needs API key)</i></div>
+        </div>
+      </div>
+      <div class="arr">→</div>
+      <div class="col store">
+        <div class="col-h">Storage</div>
+        <div class="n"><b>Postgres :5433</b><i>jobs, companies, contacts, resume facts, 15 tables</i></div>
+        <div class="n"><b>Redis :6380</b><i>task queue only</i></div>
+        <div class="n"><b>data/*.yaml</b><i>your source of truth for profile + resume</i></div>
+      </div>
+      <div class="arr">→</div>
+      <div class="col">
+        <div class="col-h">Screens</div>
+        <div class="n"><b>Web dashboard :3010</b><i>Overview, Jobs, Job detail, Companies, Contacts</i></div>
+        <div class="n"><b>Extension popup</b><i>save a job, a person, a people list</i></div>
+        <div class="n"><b>CLI</b><i>load-data, fetch, boards, import-contacts ...</i></div>
+        <div class="n"><b>Scraper lab :3020</b><i>learning only, separate</i></div>
+      </div>
+    </div>
+    <figcaption><b>Figure 1.</b> System map. Ports are shifted so the app runs beside your other project Kandls (8000 / 5432 / 6379).</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:24%">Part</th><th>Job</th><th style="width:20%">Code</th></tr>
+    <tr><td><b>api</b></td><td>HTTP endpoints for the web app and the extension; validates input, writes to Postgres</td><td><code>app/main.py</code></td></tr>
+    <tr><td><b>worker</b></td><td>Runs long tasks (fetching hundreds of companies) away from the API</td><td><code>app/celery_app.py</code></td></tr>
+    <tr><td><b>beat</b></td><td>Timer that puts tasks on the Redis queue (every 2 h, 6 h, daily)</td><td><code>app/celery_app.py</code></td></tr>
+    <tr><td><b>Postgres</b></td><td>Every job, company, contact and resume fact; migrations run on API start</td><td><code>alembic/</code></td></tr>
+    <tr><td><b>web</b></td><td>Next.js dashboard; the browser calls the API directly</td><td><code>apps/web</code></td></tr>
+    <tr><td><b>extension</b></td><td>Chrome popup; reads your open tab only when you click</td><td><code>apps/extension</code></td></tr>
+  </table>
+</section>
+
+<!-- ======================================================= 2 -->
+<section class="chapter">
+  <div class="eyebrow">2 · Repo map</div>
+  <h2>Where everything lives</h2>
+  <p class="lead">Three apps in one repo. The backend does all the thinking; the web app and the extension are thin screens on top of the API.</p>
+<div class="tree">job-copilot/
+├── CLAUDE.md                  <span class="c">rules, status, gotchas</span>
+├── data/                      <span class="c">YOUR data (gitignored): resume, preferences, answers, companies .yaml</span>
+├── docs/
+│   ├── api-contract.md        <span class="c">every endpoint + type (update it first)</span>
+│   └── guide/                 <span class="c">this PDF: guide.html + build.mjs</span>
+├── infra/docker-compose.yml   <span class="c">postgres, redis, api, worker, beat, web</span>
+├── apps/
+│   ├── api/app/
+│   │   ├── main.py            <span class="c">HTTP endpoints</span>
+│   │   ├── schemas.py         <span class="c">request / response shapes</span>
+│   │   ├── models.py          <span class="c">database tables</span>
+│   │   ├── celery_app.py      <span class="c">tasks + schedule</span>
+│   │   ├── fetching.py        <span class="c">runs fetchers for companies and boards</span>
+│   │   ├── sources/           <span class="c">one file per source: ATS (greenhouse ... workday, keka, zoho_recruit, freshteam), boards (himalayas ... hn)</span>
+│   │   ├── ingest.py          <span class="c">save / merge / close jobs (the core)</span>
+│   │   ├── classify.py        <span class="c">role, seniority, location tags</span>
+│   │   ├── prefilter.py       <span class="c">"fits my preferences" (free, no LLM)</span>
+│   │   ├── llm.py             <span class="c">the only file that calls Claude (Bedrock later = edit here)</span>
+│   │   ├── matching.py        <span class="c">Step D: prompt, rubric, score, labels agreement</span>
+│   │   ├── yc_sync.py         <span class="c">daily YC company discovery</span>
+│   │   ├── yc_ats.py          <span class="c">finds a YC startup's own Ashby / Greenhouse / Lever board</span>
+│   │   ├── capture.py         <span class="c">job sent by the extension</span>
+│   │   ├── contacts.py        <span class="c">people: upsert, CSV import, JD emails, list pages</span>
+│   │   ├── email_finder.py    <span class="c">work-email guess + DNS mail-server check</span>
+│   │   ├── site_scan.py       <span class="c">company site → HR emails</span>
+│   │   ├── data_files.py      <span class="c">read + validate data/*.yaml</span>
+│   │   ├── loader.py          <span class="c">YAML → database</span>
+│   │   ├── textnorm.py        <span class="c">text helpers (no imports, avoids cycles)</span>
+│   │   └── cli.py             <span class="c">command line</span>
+│   ├── api/alembic/versions/  <span class="c">database migrations</span>
+│   ├── api/tests/             <span class="c">pytest</span>
+│   ├── web/app/               <span class="c">pages: /  /jobs  /jobs/[id]  /companies  /contacts</span>
+│   ├── web/components/pages/  <span class="c">one big component per page</span>
+│   ├── web/lib/api.ts         <span class="c">typed API client (mirrors api-contract.md)</span>
+│   └── extension/             <span class="c">extract.js (reads page), popup.html/js (forms), config.js</span>
+└── labs/scraper-101/          <span class="c">learning lab, separate venv, not part of the app</span></div>
+
+  <div class="cols" style="margin-top:6mm">
+    <div class="box blue"><h4>Rule of thumb</h4>
+      <ul><li>New job source = one new file in <code>sources/</code>.</li>
+      <li>New endpoint = <code>api-contract.md</code> first, then <code>schemas.py</code>, then <code>main.py</code>, then <code>lib/api.ts</code>.</li>
+      <li>New column = edit <code>models.py</code>, then an Alembic migration.</li></ul></div>
+    <div class="box"><h4>Where logic is not</h4>
+      <ul><li>The web app has no business logic: it only shows and edits.</li>
+      <li>The extension decides nothing: it reads the page and sends it.</li>
+      <li>All matching, merging and guessing lives in <code>apps/api/app</code>.</li></ul></div>
+  </div>
+</section>
+
+<!-- ======================================================= 3 -->
+<section class="chapter">
+  <div class="eyebrow">3 · Where jobs come from</div>
+  <h2>Sixteen sources, one format</h2>
+  <p class="lead">Every source turns its data into the same <code>Posting</code> shape (title, company, location, URL, description, id). After that, all jobs go through one shared pipeline, so a new source needs no new flow.</p>
+  <table>
+    <tr><th style="width:15%">Source</th><th>How we read it</th><th style="width:22%">When</th><th style="width:11%" class="num">Open jobs</th></tr>
+    <tr><td><b>Greenhouse</b></td><td>Public JSON board API <code>boards-api.greenhouse.io</code></td><td>every 2 h</td><td class="num">4,750</td></tr>
+    <tr><td><b>Lever</b></td><td>Public JSON <code>api.lever.co/v0/postings</code></td><td>every 2 h</td><td class="num">372</td></tr>
+    <tr><td><b>Ashby</b></td><td>Public JSON <code>api.ashbyhq.com/posting-api</code> (incl. 94 YC startups' own boards)</td><td>every 2 h</td><td class="num">2,336</td></tr>
+    <tr><td><b>YC</b></td><td>Company list from yc-oss <code>hiring.json</code>; jobs from the JSON inside each YC jobs page; <code>yc_ats</code> finds each startup's own board</td><td>list daily 06:30 IST; jobs in batches every 2 h</td><td class="num">3,216</td></tr>
+    <tr><td><b>Keka</b></td><td>Careers page → org id → <code>careers/api/embedjobs</code> JSON (7 companies)</td><td>every 2 h</td><td class="num">199</td></tr>
+    <tr><td><b>Zoho Recruit</b></td><td>Jobs JSON in the Careers page; full text from each job page (6 companies)</td><td>every 6 h, polite</td><td class="num">130</td></tr>
+    <tr><td><b>Freshteam</b></td><td><code>/jobs</code> page links + JSON-LD on job pages (5 companies; product shutting down)</td><td>every 6 h, polite</td><td class="num">131</td></tr>
+    <tr><td><b>Workday</b></td><td><code>wday/cxs</code> JSON, India filter only (7 big companies)</td><td>every 6 h, polite</td><td class="num">0 <span class="tag assume">429 today</span></td></tr>
+    <tr><td><b>Himalayas</b></td><td>Public API, India-open remote jobs</td><td>every 6 h</td><td class="num">404</td></tr>
+    <tr><td><b>Jobicy · Remote OK · Remotive</b></td><td>Public APIs (Remotive: max 4 calls a day)</td><td>every 6 h</td><td class="num">59 · 173 · 13</td></tr>
+    <tr><td><b>We Work Remotely</b></td><td>3 programming RSS feeds (links back to WWR)</td><td>every 6 h</td><td class="num">455</td></tr>
+    <tr><td><b>Working Nomads · HN</b></td><td>Public JSON feed · newest "Who is hiring?" thread, remote or India posts only</td><td>every 6 h</td><td class="num">37 · 113</td></tr>
+    <tr><td><b>Extension</b></td><td>You open a job page (LinkedIn, Naukri, any site) and click</td><td>when you click</td><td class="num">4</td></tr>
+  </table>
+
+  <figure class="short">
+    <div class="diagram"><script type="text/x-mermaid">
+flowchart LR
+  Y["data/companies.yaml<br/>(you edit)"] -->|"load-data<br/>origin = yaml"| CO[("companies")]
+  YCL["yc-oss hiring.json<br/>India or Remote"] -->|"yc_sync daily<br/>origin = yc"| CO
+  YA["YC startup's own board<br/>title must match a YC job"] -->|"yc_ats daily<br/>origin = yc_ats"| CO
+  CO -->|"watched = true"| F["fetch tasks"]
+  F -->|"404 wrong slug"| ERR["companies.last_error<br/>shown on Companies page"]
+  F -->|"postings"| P["shared pipeline"]
+  B["remote boards<br/>(no company row)"] --> P
+  E["extension capture"] --> P
+  classDef store fill:#fff5e6,stroke:#e2b778,color:#5c3208
+  classDef src fill:#eef1ff,stroke:#2e4bf5,color:#1a2cc4
+  class CO store
+  class Y,YCL,YA,B,E src
+    </script></div>
+    <figcaption><b>Figure 2.</b> Which companies get fetched. Un-watching a yaml company closes its open jobs. YC rows are managed only by yc-sync and never overwrite yaml rows.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div class="box"><h4>Politeness rules</h4><ul>
+      <li>Public, documented endpoints or pages only. No login anywhere.</li>
+      <li>4 companies in parallel for ATS boards.</li>
+      <li>YC: 1 request every 3 s, 80 companies per batch, oldest first, stop at the first HTTP 429.</li>
+      <li>Himalayas: 2 s between pages, stop at 429.</li>
+      <li>Workday, Zoho Recruit, Freshteam: one company at a time, 2-10 s apart, stop at 429; descriptions only for jobs we do not have yet.</li>
+      <li>Darwinbox answers 403 (Cloudflare): skipped, never worked around.</li></ul></div>
+    <div class="box warm"><h4>Coverage gap <span class="tag fact">Fact</span></h4>
+      <p>2,097 of 11,480 open jobs are in India (1,599 onsite / hybrid, 498 remote). Phase 7 added 394 India jobs from Keka, Zoho Recruit and Freshteam. Workday was verified on NVIDIA (230 India jobs) but answered 429 on the first scheduled run; it retries every 6 h. Darwinbox blocks us (403).</p></div>
+  </div>
+</section>
+
+<!-- ======================================================= 4 -->
+<section class="chapter">
+  <div class="eyebrow">4 · The fetch flow</div>
+  <h2>The clock and one fetch</h2>
+  <p class="lead"><b>beat</b> is a timer. It never fetches anything itself: it drops a task on the Redis queue, and the <b>worker</b> picks it up. The dashboard's Fetch button and the CLI drop the same tasks.</p>
+
+  <figure class="short">
+    <div class="diagram"><script type="text/x-mermaid">
+flowchart LR
+  BEAT(["beat<br/>clock"])
+  BTN(["Fetch button<br/>POST /fetch"])
+  CLI(["CLI<br/>fetch · yc-sync · yc-ats · boards"])
+  BEAT -->|"every 120 min"| T1["fetch_jobs<br/>Greenhouse · Lever · Ashby · Keka"]
+  BEAT -->|"daily 06:30 IST"| T2["yc_sync<br/>YC company list only"]
+  BEAT -->|"every 2 h at :45"| T3["fetch_yc<br/>80 companies, 1 req / 3 s"]
+  BEAT -->|"every 6 h at :15"| T4["fetch_boards<br/>7 remote boards"]
+  BEAT -->|"daily 06:50 IST"| T5["yc_ats<br/>150 YC companies:<br/>own board?"]
+  BEAT -->|"every 6 h at :30"| T6["fetch_slow_ats<br/>Workday · Zoho · Freshteam<br/>one at a time"]
+  BTN --> T1
+  CLI --> T1
+  CLI --> T2
+  CLI --> T4
+  T1 --> Q[("Redis queue")]
+  T2 --> Q
+  T3 --> Q
+  T4 --> Q
+  T5 --> Q
+  T6 --> Q
+  Q --> W["worker"]
+  classDef store fill:#fff5e6,stroke:#e2b778,color:#5c3208
+  classDef task fill:#eef1ff,stroke:#2e4bf5,color:#1a2cc4
+  class Q store
+  class T1,T2,T3,T4,T5,T6 task
+    </script></div>
+    <figcaption><b>Figure 3.</b> Schedule. Each task runs in its own event loop and calls <code>dispose_engine()</code> at the end (the async DB engine is tied to one loop).</figcaption>
+  </figure>
+
+  <figure class="tall">
+    <div class="diagram"><script type="text/x-mermaid">
+sequenceDiagram
+  autonumber
+  participant W as worker
+  participant S as source file
+  participant X as job board
+  participant I as ingest
+  participant K as contacts
+  participant DB as Postgres
+  W->>S: fetch company (4 in parallel)
+  S->>X: GET public JSON or page
+  X-->>S: raw postings
+  S-->>W: Posting list
+  W->>I: ingest_company(postings)
+  I->>DB: update / merge / insert
+  I->>DB: close jobs gone from the board
+  I->>DB: tags + pref_pass on touched jobs
+  W->>K: scan job text for HR emails
+  K->>DB: new contacts (source jd_text)
+  W->>K: YC only - save founders + website
+  K->>DB: founders + website
+  W->>DB: last_fetched_at, last_error
+    </script></div>
+    <figcaption><b>Figure 4.</b> One company fetch, start to finish. Steps 9 to 12 cost no extra requests: they reuse text we already downloaded.</figcaption>
+  </figure>
+</section>
+
+<!-- ======================================================= 5 -->
+<section class="chapter">
+  <div class="eyebrow">5 · Ingest</div>
+  <h2>Save, merge, close</h2>
+  <p class="lead"><code>app/ingest.py</code> is the core. It decides, for every posting, whether it is an update, a duplicate from another source, or a brand-new job, and which jobs have closed.</p>
+
+  <figure class="mid">
+    <div class="diagram"><script type="text/x-mermaid">
+flowchart TD
+  P["posting arrives<br/>(source, external_id, title, company, city)"] --> Q1{"source + id<br/>saved?"}
+  Q1 -->|yes| U["update that job<br/>refresh seen_at"]
+  Q1 -->|no| Q2{"same company,<br/>title, first city?"}
+  Q2 -->|yes| M["merge: one job,<br/>add a job_sources row"]
+  Q2 -->|no| Q2B{"other source,<br/>a city in common?"}
+  Q2B -->|yes| M
+  Q2B -->|no| N["insert new job<br/>+ job_sources row"]
+  U --> T["tag + prefilter<br/>(touched jobs only)"]
+  M --> T
+  N --> T
+  G["after the run: saved jobs<br/>missing from this board"] --> Q3{"other source<br/>in last 3 days?"}
+  Q3 -->|yes| K["keep open"]
+  Q3 -->|no| CL["close job<br/>missing_from_company / stale"]
+  classDef good fill:#e8f5ee,stroke:#6fb390,color:#1e6b45
+  classDef warn fill:#fff5e6,stroke:#e2b778,color:#5c3208
+  class U,M,N,K good
+  class CL warn
+    </script></div>
+    <figcaption><b>Figure 5.</b> Ingest decisions. Cities are compared after aliases (Bangalore = Bengaluru). Board jobs (no company row) close only after 3 days unseen, and a run that returns nothing closes nothing, because an empty run is more likely a broken fetch.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:34%">Rule</th><th>Why</th></tr>
+    <tr><td>Unique key = (source, external_id)</td><td>Re-running a fetch updates rows instead of copying them.</td></tr>
+    <tr><td>Merge on company + title + city</td><td>The same opening on Greenhouse and LinkedIn shows once, with two source badges.</td></tr>
+    <tr><td>Also merge when places overlap</td><td>YC writes "London / New York / Remote (US)", Ashby writes "New York": same job. Only across different sources; one board listing a role in two cities stays two jobs.</td></tr>
+    <tr><td>3-day grace before closing</td><td>One flaky board response should not close jobs another source still lists.</td></tr>
+    <tr><td>Known trade-off <span class="tag assume">Assumption</span></td><td>Two real openings with identical title + city at one company merge into one job. Rare in practice.</td></tr>
+  </table>
+  <p>Entry points: <code>ingest_postings(session, source, fetched, company_id=, close=)</code>, wrapped by <code>ingest_company</code>. <code>refilter(job_ids=...)</code> re-checks only the jobs a run touched.</p>
+</section>
+
+<!-- ======================================================= 6 -->
+<section class="chapter">
+  <div class="eyebrow">6 · Tags and the free filter</div>
+  <h2>From thousands to a short list</h2>
+  <p class="lead">Before any paid AI runs, two free steps narrow the list: <b>classify</b> tags every job, and <b>prefilter</b> checks it against your preferences. Only the survivors will go to Claude in Step D.</p>
+
+  <div class="split">
+  <figure>
+    <div class="diagram"><script type="text/x-mermaid">
+flowchart TD
+  J["saved job"] --> CL["classify.py<br/>role · level · location"]
+  CL --> PF{"prefilter.py<br/>free, no LLM"}
+  PF -->|"title matches a role<br/>no avoid words<br/>location OK"| OK["pref_pass = true"]
+  PF -->|"else"| NO["pref_pass = false<br/>reasons saved"]
+  OK --> D["Step D<br/>Claude score<br/>(built, needs key)"]
+  classDef good fill:#e8f5ee,stroke:#6fb390,color:#1e6b45
+  classDef todo fill:#ffffff,stroke:#9aa0b4,color:#555,stroke-dasharray: 5 4
+  class OK good
+  class D todo
+    </script></div>
+    <figcaption><b>Figure 6.</b> Tag, then filter. Tags drive the filter chips on the Jobs page.</figcaption>
+  </figure>
+  <div>
+  <table style="margin-top:0">
+    <tr><th style="width:22%">Tag / check</th><th>Values or rule</th></tr>
+    <tr><td><b>role</b></td><td>ai_ml, fullstack, frontend, backend, software, mobile, devops_infra, data, qa, security, fde_solutions, non_eng, other</td></tr>
+    <tr><td><b>level</b></td><td>intern, entry, mid, senior, lead_staff, manager</td></tr>
+    <tr><td><b>location</b></td><td>india, remote_india, remote_global, remote_abroad, abroad, unknown</td></tr>
+    <tr><td><b>title match</b></td><td>Target words in order, at most 1 extra word between; developer = engineer; "Software Development Engineer" = SDE</td></tr>
+    <tr><td><b>avoid words</b></td><td>Whole words only. <code>avoid_title_keywords</code> = title; <code>avoid_keywords</code> = title or job text</td></tr>
+    <tr><td><b>location</b></td><td>Your cities, remote in India, remote with no country, or unclear: passes. Leans to keeping a job.</td></tr>
+  </table>
+  </div>
+  </div>
+  <figure>
+    <div class="funnel">
+      <div class="row"><span>All jobs ever saved</span><div class="bar" style="width:100%">12,198</div></div>
+      <div class="row"><span>Still open</span><div class="bar" style="width:95%">11,450</div></div>
+      <div class="row"><span>Open and in India (onsite or remote)</span><div class="bar" style="width:30%">2,070</div></div>
+      <div class="row"><span>Fit your preferences (free filter)</span><div class="bar light" style="width:18%">418</div></div>
+      <div class="row"><span>Scored by Claude · Step D</span><div class="bar future" style="width:16%">built, needs key</div></div>
+      <div class="row"><span>Approved by you · Phase 3</span><div class="bar future" style="width:11%">later</div></div>
+      <div class="row"><span>Tailored + applied by you · Phase 4</span><div class="bar future" style="width:8%">later</div></div>
+    </div>
+    <figcaption><b>Figure 7.</b> The job funnel on 21 Dec 2026 <span class="tag fact">Fact</span>. Bars are not to scale below the second row. Dashed rows do not exist yet.</figcaption>
+  </figure>
+
+</section>
+
+<!-- ======================================================= 7 -->
+<section class="chapter">
+  <div class="eyebrow">7 · Your own data</div>
+  <h2>Resume and preferences</h2>
+  <p class="lead">Your YAML files are the source of truth. <code>load-data</code> validates them and writes them into the database. The resume becomes small, numbered facts so later tailoring can never invent anything.</p>
+
+  <figure class="short">
+    <div class="diagram"><script type="text/x-mermaid">
+flowchart LR
+  R["resume.yaml"] --> V["data_files.py<br/>validate"]
+  PR["preferences.yaml"] --> V
+  A["answers.yaml"] --> V
+  C["companies.yaml"] --> V
+  V --> L["loader.py<br/>CLI load-data"]
+  L --> RV[("resume_versions<br/>new row if changed,<br/>exactly one active")]
+  L --> RF[("resume_facts<br/>exp.id.i · proj.id.i ·<br/>skill.group.item")]
+  L --> P[("profile · preferences ·<br/>answers")]
+  L --> CO[("companies<br/>origin yaml")]
+  L --> RE["re-run prefilter<br/>on all jobs"]
+  classDef src fill:#eef1ff,stroke:#2e4bf5,color:#1a2cc4
+  classDef store fill:#fff5e6,stroke:#e2b778,color:#5c3208
+  class R,PR,A,C src
+  class RV,RF,P,CO store
+    </script></div>
+    <figcaption><b>Figure 8.</b> YAML to database. 69 active resume facts, 3 resume versions, 9 saved answers <span class="tag fact">Fact</span>.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div class="box blue"><h4>Why atomic facts</h4>
+      <p>Each line of your resume gets a stable key, like <code>exp.iquanta.2</code> or <code>skill.backend.celery</code>. In Phase 4, tailoring may only reword or reorder these facts. Every tailored line must point to a key; a line without one is rejected. This is the project's no-fabrication rule, built into the data model.</p></div>
+    <div class="box"><h4>Your preferences today</h4>
+      <ul><li>2 years of experience, 7 to 15 LPA (min 7), 30-day notice</li>
+      <li>Roles: AI / GenAI, Full Stack, Frontend, Backend (Python)</li>
+      <li>Remote first, then hybrid, then onsite (order = priority)</li>
+      <li>Open TODOs: LinkedIn / GitHub links, current CTC, work authorization</li></ul></div>
+  </div>
+</section>
+
+<!-- ======================================================= 8 -->
+<section class="chapter">
+  <div class="eyebrow">8 · The Chrome extension</div>
+  <h2>One click, your tab only</h2>
+  <p class="lead">The extension runs only when you click it. It reads the text already on your screen and sends it only to your own API at <code>localhost:8010</code>. It never logs in, scrolls, clicks "next", or sends requests to LinkedIn or Naukri.</p>
+
+  <figure class="mid">
+    <div class="diagram"><script type="text/x-mermaid">
+flowchart TD
+  CLICK(["You click the extension<br/>or press Alt+Shift+S"]) --> EX["extract.js runs once in the tab"]
+  EX --> K{"What page is it?"}
+  K -->|"job page"| J["Job<br/>JSON-LD → LinkedIn / Naukri layout → generic<br/>selected text wins as description<br/>+ hiring team people"]
+  K -->|"LinkedIn profile"| PE["Person<br/>name, headline, company<br/>+ email / phone if Contact info is open"]
+  K -->|"LinkedIn connections,<br/>people search,<br/>company People tab"| LI["People list<br/>every card on screen: name, headline,<br/>1st / 2nd / 3rd, location, connected date"]
+  J --> P1["popup: edit, tick people,<br/>Save job"] --> A1["POST /capture"]
+  PE --> P2["popup: relation,<br/>Save contact"] --> A2["POST /contacts"]
+  LI --> P3["popup: untick, Save N people<br/>+ guess work emails"] --> A3["POST /contacts/bulk"]
+  A1 --> CAP["capture.py<br/>ingest as linkedin / naukri / web,<br/>merge with ATS copies,<br/>save hiring team with the job"]
+  A2 --> UP["contacts.upsert_contact"]
+  A3 --> UP
+  classDef api fill:#eef1ff,stroke:#2e4bf5,color:#1a2cc4
+  class A1,A2,A3 api
+    </script></div>
+    <figcaption><b>Figure 9.</b> Extension flow. Three page types, three forms, three endpoints.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div class="box warm"><h4>Not tested on real pages yet <span class="tag assume">Assumption</span></h4>
+      <p>The LinkedIn and Naukri readers were tested only on mock pages in headless Chrome. LinkedIn changes its layout often. If a field comes out wrong, report the page and field, and the readers in <code>extract.js</code> get fixed.</p></div>
+    <div class="box"><h4>Risk note</h4>
+      <p>LinkedIn's terms also ban copying member data with browser add-ons. A click-only tool that sends no requests keeps the account risk low, but not zero. Save the people you plan to contact, not thousands.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================= 9 -->
+<section class="chapter">
+  <div class="eyebrow">9 · Contacts</div>
+  <h2>Who to talk to</h2>
+  <p class="lead">People come in from six places, pass through one dedupe step, and show up on the Contacts page and on every job ("People at X"). Saving the same person twice only updates them; your status, notes and known email are never overwritten.</p>
+
+  <figure class="small">
+    <div class="diagram"><script type="text/x-mermaid">
+flowchart LR
+  C1["Connections.csv<br/>your LinkedIn export"] --> UP
+  C2["Extension<br/>hiring team · profile · lists"] --> UP
+  C3["YC founders<br/>from pages we already fetch"] --> UP
+  C4["HR emails in job posts<br/>every fetch + scan-emails"] --> UP
+  C5["Company site scan<br/>on click, max 3 pages"] --> UP
+  C6["Add person form"] --> UP
+  UP{"upsert_contact<br/>key: li:slug → email: →<br/>url: → name + company"} --> CT[("contacts")]
+  UP --> CJ[("contact_jobs<br/>person ↔ job")]
+  CT --> EF["email_finder.py"]
+  EF --> CT
+  CT --> W1["Contacts page<br/>filters · status · notes ·<br/>copy / mail / call"]
+  CJ --> W2["Job page<br/>People at X"]
+  classDef src fill:#eef1ff,stroke:#2e4bf5,color:#1a2cc4
+  classDef store fill:#fff5e6,stroke:#e2b778,color:#5c3208
+  class C1,C2,C3,C4,C5,C6 src
+  class CT,CJ store
+    </script></div>
+    <figcaption><b>Figure 10.</b> Contacts flow. 1,363 contacts today: 1,310 YC founders, 21 HR, 10 recruiters, 6 hiring managers, 16 employees <span class="tag fact">Fact</span>.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="ladder">
+      <div class="step"><span class="num">1</span><b>Already known?</b><i>A real saved email is kept. A guess never replaces it.</i></div>
+      <div class="arr">→</div>
+      <div class="step"><span class="num">2</span><b>Find the company domain</b><ol>
+        <li>domain you set</li><li>known email at the company (domain must fit the name)</li><li>company website</li><li>guess name.com / .in / .ai / .io / .co</li></ol></div>
+      <div class="arr">→</div>
+      <div class="step"><span class="num">3</span><b>Pick the pattern</b><i>Learned from a known email there (priya.sharma → first.last), else first.last, then 9 other common patterns.</i></div>
+      <div class="arr">→</div>
+      <div class="step"><span class="num">4</span><b>DNS check</b><i>Does the domain have a mail server (MX)? Yes: save best guess + 5 others. No: mark no_mx.</i></div>
+    </div>
+    <figcaption><b>Figure 11.</b> Email finder ladder (<code>email_finder.py</code>). DNS only: nothing is ever sent.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div>
+      <table style="margin-top:0">
+        <tr><th>Email status</th><th>Meaning</th></tr>
+        <tr><td><b>known</b></td><td>Real address: export, page, Contact info, or typed by you</td></tr>
+        <tr><td><b>pattern</b></td><td>Built from a known email's pattern at the same company. Likely.</td></tr>
+        <tr><td><b>guess</b></td><td>Most common pattern. Not verified.</td></tr>
+        <tr><td><b>no_mx</b></td><td>The domain cannot receive mail.</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="box warm" style="margin-bottom:0"><h4>Limits</h4><ul>
+        <li>No SMTP probe on purpose: home ISPs block it and it gets your IP blocklisted.</li>
+        <li>A domain guessed from a short name can belong to another company (zeta.com is not Zeta).</li>
+        <li>Real email and phone exist on LinkedIn only in Contact info, for 1st-degree connections who shared them.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 10 -->
+<section class="chapter">
+  <div class="eyebrow">10 · Data model</div>
+  <h2>Fifteen tables</h2>
+  <p class="lead">Live tables hold jobs, companies and people. <b>matches</b> fills as soon as Claude scoring has an API key; <b>job_labels</b> holds your own verdicts. Two tables stay empty until their phase: <b>applications</b> (Phase 3) and <b>documents</b> (Phase 4).</p>
+
+  <figure class="tall">
+    <div class="diagram"><script type="text/x-mermaid">
+erDiagram
+  companies ||--o{ jobs : posts
+  jobs ||--o{ job_sources : "seen on"
+  companies ||--o{ contacts : "works at"
+  contacts ||--o{ contact_jobs : "linked to"
+  jobs ||--o{ contact_jobs : "has people"
+  resume_versions ||--o{ resume_facts : contains
+  jobs ||--o{ matches : "scored (Step D)"
+  resume_versions ||--o{ matches : "scored against"
+  jobs ||--o| job_labels : "your verdict"
+  jobs ||--o{ applications : "applied (Phase 3)"
+  applications ||--o{ documents : "tailored (Phase 4)"
+  companies {
+    string name
+    string ats
+    string origin
+    string website
+  }
+  jobs {
+    string title
+    bool pref_pass
+    float score
+    json normalized
+  }
+  job_sources {
+    string source
+    string external_id
+  }
+  contacts {
+    string name
+    string email
+    string relation
+    string status
+  }
+  matches {
+    float score
+    json reasons
+    string model
+    json details
+  }
+  job_labels {
+    string label
+  }
+  applications {
+    string status
+  }
+  documents {
+    json fact_keys
+  }
+  resume_facts {
+    string fact_key
+    string text
+  }
+    </script></div>
+    <figcaption><b>Figure 12.</b> Main tables and links (key columns only). Not drawn: <code>boards</code> (remote board run status), <code>profile</code>, <code>preferences</code>, <code>answers</code>.</figcaption>
+  </figure>
+</section>
+
+<!-- ======================================================= 11 -->
+<section class="chapter">
+  <div class="eyebrow">11 · API, guardrails, commands</div>
+  <h2>What talks to what</h2>
+  <p class="lead">The web app fetches in the browser straight from <code>http://localhost:8010</code>. Every endpoint is listed with its types in <code>docs/api-contract.md</code>.</p>
+  <table>
+    <tr><th style="width:15%">Area</th><th>Endpoints</th><th style="width:24%">Screen</th></tr>
+    <tr><td><b>Health</b></td><td><code>GET /health</code> · <code>GET /stats</code></td><td>Overview <code>/</code></td></tr>
+    <tr><td><b>Jobs</b></td><td><code>GET /jobs</code> (q, pref, role, level, loc, source, min_score, sort incl. score) · <code>GET /jobs/facets</code> · <code>GET /jobs/{id}</code></td><td>Jobs, Job detail</td></tr>
+    <tr><td><b>Scoring</b></td><td><code>POST /jobs/{id}/score</code> · <code>POST</code> / <code>DELETE /jobs/{id}/label</code> · <code>GET /scoring</code> · <code>POST /scoring/run</code></td><td>Job detail, Overview card</td></tr>
+    <tr><td><b>Companies</b></td><td><code>GET /companies</code> · <code>GET /boards</code> · <code>POST /fetch</code></td><td>Companies</td></tr>
+    <tr><td><b>Extension</b></td><td><code>POST /capture</code> · <code>POST /contacts</code> · <code>POST /contacts/bulk</code></td><td>Popup</td></tr>
+    <tr><td><b>Contacts</b></td><td><code>GET /contacts</code> · <code>PATCH</code> / <code>DELETE /contacts/{id}</code> · <code>POST /contacts/import/linkedin</code> · <code>POST /contacts/find-emails</code> · <code>POST /contacts/{id}/find-email</code> · <code>POST /contacts/scan-site</code> · <code>GET /jobs/{id}/contacts</code></td><td>Contacts, "People at X" card</td></tr>
+  </table>
+
+  <h3>Guardrails built into the design</h3>
+  <table>
+    <tr><th style="width:38%">Rule</th><th>Where it is enforced</th></tr>
+    <tr><td>No bot login, no auto-apply, no stored passwords (LinkedIn, Naukri, Wellfound)</td><td>No code path logs in anywhere; the extension is click-only on your own tab</td></tr>
+    <tr><td>You always click Submit</td><td>No apply automation exists; future autofill will only fill fields</td></tr>
+    <tr><td>No fabrication in tailoring</td><td>Resume as keyed facts; <code>documents.fact_keys</code> audit trail (Phase 4)</td></tr>
+    <tr><td>No made-up experience in scores</td><td>Claude sees only your facts; every reason cites fact keys; unknown keys are dropped and counted</td></tr>
+    <tr><td>Spend guard for Claude</td><td>Auto scoring off until you set <code>SCORE_AUTO</code>; 60 jobs a day max; cost per score stored and shown</td></tr>
+    <tr><td>Polite fetching</td><td>Per-source delays, stop at HTTP 429, YC batches, robots.txt for site scans</td></tr>
+    <tr><td>No sending, no SMTP probing</td><td>Email finder uses DNS only; mail and call buttons open your own apps</td></tr>
+    <tr><td>Local and single user</td><td>Runs on localhost; the API has no login yet (needed before any deploy)</td></tr>
+  </table>
+
+  <h3>Commands</h3>
+  <table class="cmd">
+    <tr><th>Task</th><th>Command</th></tr>
+    <tr><td>Start everything</td><td><code>docker compose -f infra/docker-compose.yml up -d --build --wait</code></td></tr>
+    <tr><td>Load your YAML data</td><td><code>docker compose -f infra/docker-compose.yml exec api python -m app.cli load-data</code></td></tr>
+    <tr><td>Fetch now</td><td><code>... exec api python -m app.cli fetch</code> (fast ATS), <code>fetch --ats workday</code> (one slow ATS, politely), also <code>boards</code>, <code>yc-ats</code>, <code>scan-emails</code></td></tr>
+    <tr><td>API tests + lint</td><td><code>cd apps/api && .venv/bin/pytest -q && .venv/bin/ruff check app tests</code></td></tr>
+    <tr><td>Web checks</td><td><code>cd apps/web && npm run lint && npm run typecheck && npm run build</code></td></tr>
+    <tr><td>Scraper lab UI</td><td><code>cd labs/scraper-101 && .venv/bin/python -m scraper101.webapp</code> → localhost:3020</td></tr>
+    <tr><td>Claude scores</td><td><code>... exec api python -m app.cli score --dry-run</code> (prompt only, free), then <code>score --limit 10</code></td></tr>
+    <tr><td>Rebuild this PDF</td><td><code>cd docs/guide && npm install && npm run build</code></td></tr>
+  </table>
+</section>
+
+<!-- ======================================================= 12 -->
+<section class="chapter">
+  <div class="eyebrow">12 · Status</div>
+  <h2>Done and pending</h2>
+  <p class="lead">Order set by you: get more and better jobs first, Claude scoring after. Getting jobs and people in is built, and scoring is built. Next: approve, tailor, apply.</p>
+  <div class="track">
+    <div class="phase done"><b>0 · Skeleton</b>compose, models, YAML loader</div>
+    <div class="phase done"><b>1 · ATS fetchers</b>Greenhouse, Lever, Ashby, dedupe, schedule</div>
+    <div class="phase done"><b>Web dashboard</b>Overview, Jobs, Job detail, Companies</div>
+    <div class="phase done"><b>A / A2 · Filter + tags</b>free preference filter, role / level / location chips</div>
+    <div class="phase done"><b>A3 · YC discovery</b>daily list, polite job batches</div>
+    <div class="phase done"><b>9a · Remote boards</b>4 boards + source filter</div>
+    <div class="phase done"><b>9 · More boards</b>HN, We Work Remotely, Working Nomads, YC → own ATS</div>
+    <div class="phase done"><b>7 · India ATS</b>Keka, Workday, Zoho Recruit, Freshteam</div>
+    <div class="phase done"><b>C1 · Extension</b>save any job page (real pages untested)</div>
+    <div class="phase done"><b>Contacts</b>import, lists, Contact info, email guess, site scan</div>
+    <div class="phase done"><b>Lab</b>scraper-101 + web UI (learning only)</div>
+    <div class="phase done"><b>D · Claude scoring</b>built + tested; needs your API key</div>
+    <div class="phase now"><b>3 · Approve flow</b>Telegram Approve / Skip, pipeline board</div>
+    <div class="phase todo"><b>4 · Tailoring</b>resume PDF, cover note, answers, fact guard</div>
+    <div class="phase todo"><b>C2 · Extension v2</b>score panel, tailored PDF, autofill</div>
+    <div class="phase hold"><b>7b · India job APIs</b>Adzuna / Jooble / Careerjet: need your free key</div>
+    <div class="phase todo"><b>10 · Feedback loop</b>outcomes per source and score band</div>
+    <div class="phase todo"><b>11 · Deploy</b>Oracle box or AWS, API login, backups</div>
+    <div class="phase hold"><b>B · Paid job API</b>on hold: no paid APIs for now</div>
+  </div>
+  <div class="legend"><span class="l-done">done</span><span class="l-now">next</span><span class="l-todo">pending</span><span class="l-hold">on hold</span></div>
+
+  <h3>What you still need to do</h3>
+  <ul>
+    <li>Add <code>ANTHROPIC_API_KEY</code> to <code>.env</code> and restart, then score ~10 jobs and label ~20 to check agreement.</li>
+    <li>Try the extension on a real LinkedIn job, profile (with Contact info open) and connections page; report any wrong field.</li>
+    <li>Fill the open data TODOs: LinkedIn / GitHub links, current CTC, work authorization, review "# from repo" project bullets.</li>
+    <li>Restore <code>data/*.example.yaml</code> templates (3 tests fail without them).</li>
+    <li>Decide when to commit: nothing is in git yet.</li>
+  </ul>
+</section>
+
+<!-- ======================================================= 13 -->
+<section class="chapter">
+  <div class="eyebrow">13 · How the next phases fit</div>
+  <h2>From short list to submitted</h2>
+  <p class="lead">No pending phase needs a new pipeline. Each one adds a step after the existing ones and fills a table that already exists.</p>
+
+
+  <div class="split">
+  <figure>
+    <div class="diagram"><script type="text/x-mermaid">
+flowchart TD
+  NS["7b · India job APIs<br/>(need a free key)"] -.-> F
+  F["fetch + capture"] --> I["ingest + dedupe"] --> P["prefilter (free)"]
+  P -->|"pref_pass only"| D["D · Claude score<br/>→ matches"]
+  D -->|"score above threshold<br/>(after 80% agreement)"| T["3 · Telegram + approve<br/>→ applications"]
+  CON["contacts<br/>who can refer you"] --> T
+  T -->|"Approve"| TL["4 · Tailoring<br/>→ documents + fact_keys"]
+  TL --> AF["C2 · Extension<br/>score panel + autofill"]
+  AF --> YOU(["You click Submit"])
+  YOU -->|"outcome"| FB["10 · Feedback loop"]
+  FB -.->|"tune threshold<br/>+ sources"| D
+  classDef done fill:#e8f5ee,stroke:#6fb390,color:#1e6b45
+  classDef next fill:#eef1ff,stroke:#2e4bf5,color:#1a2cc4,stroke-width:2px
+  classDef todo fill:#ffffff,stroke:#9aa0b4,color:#444,stroke-dasharray: 5 4
+  class F,I,P,CON,D done
+  class T next
+  class TL,AF,FB,NS todo
+    </script></div>
+    <figcaption><b>Figure 13.</b> Green = built, blue = next, dashed = pending.</figcaption>
+  </figure>
+    <div>
+      <h4 style="margin-top:0">D · Claude scoring (built)</h4>
+      <ul>
+        <li><code>app/llm.py</code> is the only file that calls Claude: structured JSON answer, refusal fallback on, prompt cache on.</li>
+        <li><code>app/matching.py</code>: one call per job. Cached part = rubric + your preferences + all 69 facts; job part = title, place, text.</li>
+        <li>Score = skills 40 + level 25 + role 15 + work mode / place 10 (remote &gt; hybrid &gt; onsite) + pay / terms 10, added up in code.</li>
+        <li>Reasons cite fact keys; missing skills; red flags; job facts saved on the job. Each run = a <code>matches</code> row with model, prompt version, tokens, cost.</li>
+        <li>Turn on: add <code>ANTHROPIC_API_KEY</code>, score 10, label ~20 (Good / Maybe / Bad), reach 80% agreement, then <code>SCORE_AUTO</code>.</li>
+      </ul>
+      <h4>3 · Approve flow</h4>
+      <ul>
+        <li>New high scores go to Telegram with Approve / Skip buttons.</li>
+        <li>Approve creates an <code>applications</code> row; the dashboard gets a pipeline board (approved → tailored → applied → interview → offer / rejected).</li>
+        <li>"People at X" suggests a referral before you apply.</li>
+      </ul>
+      <h4>4 · Tailoring</h4>
+      <ul>
+        <li>Claude rewords and reorders your facts toward the job. Every line keeps its <code>fact_key</code>; lines without one are rejected.</li>
+        <li>Resume as HTML → PDF, cover note, screening answers from <code>answers</code>; saved in <code>documents</code>.</li>
+      </ul>
+      <h4>C2 · Extension v2</h4>
+      <ul>
+        <li>On a job page: show the score and offer the tailored PDF.</li>
+        <li>Autofill on click from profile + answers. You review and click Submit.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>7 / 9 · Sources</h4>
+      <ul>
+        <li>One file per source in <code>sources/</code>, registered in <code>FETCHERS</code> or <code>BOARDS</code>; the rest works automatically.</li>
+        <li>Done: Keka, Workday, Zoho Recruit, Freshteam, HN, We Work Remotely, Working Nomads, YC → own board.</li>
+        <li>Left: India job APIs (Adzuna, Jooble, Careerjet) once you get a free key; more Keka / Zoho / Workday companies = one line each in companies.yaml.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>10 / 11 · Feedback and deploy</h4>
+      <ul>
+        <li>Drop sources that never convert; tune the score threshold.</li>
+        <li>Before deploy: API login token, backups, managed Postgres.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 14 -->
+<section class="chapter">
+  <div class="eyebrow">14 · Ideas and known gaps</div>
+  <h2>What else can be added</h2>
+  <table>
+    <tr><th style="width:30%">Idea</th><th>Fits where</th><th style="width:12%">Effort <span class="tag assume">Assumption</span></th></tr>
+    <tr><td><b>Referral message drafts</b></td><td>Claude drafts a short note to a contact from your facts + the job; you copy and send. Contacts + <code>llm.py</code></td><td>small</td></tr>
+    <tr><td><b>Follow-up reminders</b></td><td>"Messaged 7 days ago, no reply" list from <code>last_contacted_at</code>, on Overview</td><td>small</td></tr>
+    <tr><td><b>Who can refer me</b></td><td>Rank 1st-degree people at the company on each job (endpoint mostly exists)</td><td>small</td></tr>
+    <tr><td><b>Fetch run log</b></td><td>Counts, errors and time per run, with a chart on Overview</td><td>small</td></tr>
+    <tr><td><b>Daily digest</b></td><td>New fits since yesterday, to Telegram or your own inbox</td><td>small</td></tr>
+    <tr><td><b>Nightly backup</b></td><td><code>pg_dump</code> to a folder</td><td>small</td></tr>
+    <tr><td><b>Salary extraction</b></td><td>Read pay ranges from job text; filter against 7-15 LPA (classify.py)</td><td>medium</td></tr>
+    <tr><td><b>Company enrichment</b></td><td>Website + mail domain for non-YC companies; better email guesses</td><td>medium</td></tr>
+    <tr><td><b>Contact merge screen</b></td><td>Same person saved under two keys</td><td>medium</td></tr>
+    <tr><td><b>Extension tests</b></td><td>Saved real pages as fixtures, like the scraper lab</td><td>medium</td></tr>
+  </table>
+
+  <div class="cols">
+    <div class="box warm"><h4>Known gaps</h4><ul>
+      <li>3 tests fail until <code>data/*.example.yaml</code> is restored.</li>
+      <li>Next 16.4.2 has audit advisories (fixed in 16.5.1); upgrade only when you agree.</li>
+      <li>Extension readers are guesses until tried on real pages.</li>
+      <li>Email guesses are unverified; site scan cannot see JavaScript-built pages.</li>
+      <li>Identical title + city openings merge into one job.</li></ul></div>
+    <div class="box blue"><h4>Where to look first</h4><ul>
+      <li>Something not fetched: Companies page, <code>last_error</code> column.</li>
+      <li>A job missing or merged wrongly: <code>app/ingest.py</code> rules (section 5).</li>
+      <li>A job filtered out: Job detail shows the prefilter reasons.</li>
+      <li>Extension field wrong: <code>apps/extension/extract.js</code>.</li></ul></div>
+  </div>
+
+</section>
+
+<script src="node_modules/mermaid/dist/mermaid.min.js"></script>
+<script>
+  // Render every <script type="text/x-mermaid"> into an SVG, then tell build.mjs we are done.
+  (async () => {
+    try {
+      await document.fonts.ready;
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "base",
+        securityLevel: "loose",
+        fontFamily: '-apple-system, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif',
+        themeVariables: {
+          fontSize: "13px",
+          primaryColor: "#ffffff",
+          primaryTextColor: "#0b0b0c",
+          primaryBorderColor: "#c5c9d6",
+          lineColor: "#7d8291",
+          secondaryColor: "#eef1ff",
+          tertiaryColor: "#f6f6f9",
+          clusterBkg: "#f7f7fa",
+          clusterBorder: "#dcdde3",
+          edgeLabelBackground: "#ffffff",
+          actorBkg: "#eef1ff",
+          actorBorder: "#2e4bf5",
+          actorTextColor: "#1a2cc4",
+          signalColor: "#3b3b40",
+          signalTextColor: "#0b0b0c",
+          sequenceNumberColor: "#ffffff",
+          noteBkgColor: "#fff5e6",
+          noteBorderColor: "#e2b778",
+        },
+        flowchart: { curve: "basis", htmlLabels: true, nodeSpacing: 26, rankSpacing: 40, padding: 10, useMaxWidth: true },
+        sequence: { mirrorActors: false, useMaxWidth: true, width: 96, actorMargin: 18, boxMargin: 6, messageMargin: 34, messageFontSize: 13, actorFontSize: 13, noteFontSize: 12 },
+        er: { useMaxWidth: true, fontSize: 12 },
+      });
+      const blocks = Array.from(document.querySelectorAll('script[type="text/x-mermaid"]'));
+      for (const [i, block] of blocks.entries()) {
+        const { svg } = await mermaid.render(`diagram${i}`, block.textContent.trim());
+        const holder = document.createElement("div");
+        holder.innerHTML = svg;
+        block.replaceWith(...holder.childNodes);
+      }
+      window.__diagrams = blocks.length;
+    } catch (e) {
+      window.__err = String(e && e.message || e);
+    }
+    window.__done = true;
+  })();
+</script>
+</body>
+</html>

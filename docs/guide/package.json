@@ -1,0 +1,8 @@
+{
+  "name": "job-copilot-guide",
+  "private": true,
+  "description": "Builds docs/Job-Copilot-Architecture-Guide.pdf: guide.html + Mermaid diagrams, printed by headless Chrome",
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "mermaid": "^13.0.0" }
+}

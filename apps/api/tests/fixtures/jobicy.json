@@ -1,0 +1,99 @@
+{
+ "apiVersion": "2.4.1",
+ "documentationUrl": "https://jobi.cy/apidocs",
+ "unifiedEndpoint": "https://jobicy.com/api/jobs",
+ "migrationNotice": "You are using a legacy API endpoint. We recommend migrating to our new unified Jobs API endpoint at https://jobicy.com/api/jobs. Please update your integration accordingly.",
+ "friendlyNotice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That\u2019s all! You might be building something amazing, we wish you the best of luck!",
+ "jobCount": 40,
+ "lastUpdate": "2026-12-16T09:36:22+00:00",
+ "nextCursor": null,
+ "hasMore": false,
+ "appliedFilters": {
+  "count": 100,
+  "geo": "india"
+ },
+ "jobs": [
+  {
+   "id": 169289,
+   "url": "https://jobicy.com/jobs/169289-enterprise-sales-engineer-4",
+   "jobSlug": "169289-enterprise-sales-engineer-4",
+   "jobTitle": "Enterprise Sales Engineer",
+   "companySlug": "datadog",
+   "companyName": "Datadog",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/c1654fc7-221.jpg",
+   "jobIndustry": [
+    "Sales"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [],
+   "jobGeo": "APAC",
+   "jobLevel": "Any",
+   "jobExcerpt": "As an Enterprise Sales Engineer, you will provide technical expertise through sales presentations, product demonstrations, and supporting technical evaluations (POVs). Sales Engineers help qualify and close opportunities with customers and partners and have a voice with the product team to help prioritize features based on input from customers, competitors, and partners. At Datadog, we place&hellip;",
+   "jobDescription": "<p>As an Enterprise Sales Engineer, you will provide technical expertise through sales presentations, product demonstrations, and supporting technical evaluations (POVs). Sales Engineers help qualify and close opportunities with customers and partners and have a voice with the product team to help prioritize features based on input from customers, competitors, and partners.</p>\n<p><em>At <a href=\"https://jobicy.com/company/datadog\" target=\"_blank\" rel=\"noopener\">Datadog</a>, we place value in our office culture - the relationships and collaboration it builds and the creativity it brings to the",
+   "pubDate": "2026-12-16T09:36:22+00:00",
+   "expiryDate": "2027-01-15T23:59:59+00:00"
+  },
+  {
+   "id": 153136,
+   "url": "https://jobicy.com/jobs/153136-compliance-engineer-intern",
+   "jobSlug": "153136-compliance-engineer-intern",
+   "jobTitle": "Compliance Engineer Intern",
+   "companySlug": "certik",
+   "companyName": "CertiK",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2021/03/Jobicy-210308091023-955845.jpg",
+   "jobIndustry": [
+    "Legal & Compliance"
+   ],
+   "jobType": [
+    "Internship"
+   ],
+   "jobTypeSlugs": [
+    "internship"
+   ],
+   "jobLevelSlugs": [
+    "entry-level",
+    "junior"
+   ],
+   "jobGeo": "APAC,  Europe",
+   "jobLevel": "Entry-Level, Junior",
+   "jobExcerpt": "About the Company Born from groundbreaking research at Columbia University and Yale University, CertiK is a leading Web3 security company focused on securing blockchain protocols, smart contracts, and decentralized applications through cutting-edge security research, formal verification, and AI-powered technology. Founded in 2017 and headquartered in New York City, CertiK provides end-to-end security solutions including smart&hellip;",
+   "jobDescription": "<p><strong>About the Company</strong></p>\n<p>Born from groundbreaking research at Columbia University and Yale University, CertiK is a leading Web3 security company focused on securing blockchain protocols, smart contracts, and decentralized applications through cutting-edge security research, formal verification, and AI-powered technology. Founded in 2017 and headquartered in New York City, CertiK provides end-to-end security solutions including smart contract audits, penetration testing, on-chain monitoring, incident response, and compliance services for some of the largest projects in the d",
+   "pubDate": "2026-12-16T03:00:28+00:00",
+   "expiryDate": "2027-01-16T23:59:59+00:00"
+  },
+  {
+   "id": 155393,
+   "url": "https://jobicy.com/jobs/155393-executive-assistant-to-the-ceo-3",
+   "jobSlug": "155393-executive-assistant-to-the-ceo-3",
+   "jobTitle": "Executive Assistant to the CEO",
+   "companySlug": "supabase",
+   "companyName": "Supabase",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/06/611d3bfa-221.png",
+   "jobIndustry": [
+    "Admin & Virtual Assistance"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [
+    "director"
+   ],
+   "jobGeo": "APAC",
+   "jobLevel": "Director",
+   "jobExcerpt": "About Supabase Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. About the Role We\u2019re looking for an Executive Assistant to support our CEO as Supabase continues to&hellip;",
+   "jobDescription": "<h3><strong>About Supabase</strong></h3>\n<p>Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth.</p>\n</p>\n<h3><strong>About the Role</strong></h3>\n<p>We\u2019re looking for an <strong>Executive Assistant to support our CEO</strong> as Supabase continues to scale globally. This person will be a trusted partner to the CEO, helping manage time, communication, priorities, travel, follow-through, a",
+   "pubDate": "2026-12-16T02:55:57+00:00",
+   "expiryDate": "2027-01-16T23:59:59+00:00"
+  }
+ ],
+ "statusCode": 200,
+ "success": true
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scraper 101 lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">S</span>
+      <div>
+        <div class="brand-name">Scraper 101</div>
+        <div class="brand-sub">practice sites only</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#/" data-route="/">How scrapers work</a>
+      <div class="nav-label">Lessons</div>
+      <div id="nav-lessons"></div>
+      <div class="nav-label">Tools</div>
+      <a href="#/playground" data-route="/playground">Selector playground</a>
+      <a href="#/data" data-route="/data">Saved data</a>
+    </nav>
+    <p class="sidebar-foot">Runs on your machine only. Every request goes through the polite client: robots.txt, 1 s delay, cache.</p>
+  </aside>
+  <main id="main"></main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

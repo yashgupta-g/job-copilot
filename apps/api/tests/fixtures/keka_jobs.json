@@ -1,0 +1,115 @@
+[
+ {
+  "id": 172462,
+  "title": "SDE- Frontend",
+  "description": "<div>Prismforce is a Vertical SaaS company revolutionizing the Talent Supply Chain for global Technology, R&amp;D/Engineering, and IT Services companies. Our AI-powered product suite enhances business performance by enabling operational flexibility, accelerating decision-making, and boosting profitability. Our mission is to become the leading industry cloud/SaaS platform for tech services and talent organizations worldwide.</div><div><br></div><div><strong>Job Description:</strong></div><div><br></div><div>Role: Software Development Engineer Frontend</div><div>Reporting to: Lead Frontend</div><div>Location: Mumbai/Bangalore/Pune/Kolkata</div><div><br></div><div><strong>Who are we?</strong></",
+  "departmentIdentifier": "6e307e06-8059-4a99-8607-981069e2edc9",
+  "departmentName": "Frontend",
+  "excerpt": "Prismforce is a Vertical SaaS company revolutionizing the Talent Supply Chain for global Technology,",
+  "jobLocations": [
+   {
+    "id": 8124,
+    "name": "Bangalore",
+    "city": "Bengaluru",
+    "state": "KA",
+    "countryCode": "IN",
+    "countryName": "India"
+   },
+   {
+    "id": 8126,
+    "name": "Mumbai",
+    "city": "Mumbai",
+    "state": "MH",
+    "countryCode": "IN",
+    "countryName": "India"
+   },
+   {
+    "id": 8127,
+    "name": "Pune",
+    "city": "Pune",
+    "state": "MH",
+    "countryCode": "IN",
+    "countryName": "India"
+   }
+  ],
+  "jobType": 2,
+  "experience": "3-5years",
+  "salaryRange": {
+   "currency": "INR",
+   "salaryPeriod": 0,
+   "cultureInfo": "en-IN"
+  },
+  "salaryRangeFormat": "",
+  "publishedOn": "2026-12-02T07:22:20.31Z",
+  "publishedSinceDays": 17,
+  "skillNames": []
+ },
+ {
+  "id": 17437,
+  "title": "Senior Software Development Engineer(Backend)",
+  "description": "<h3><strong style=\"color: rgb(0, 0, 0); background-color: transparent;\">About Prismforce</strong></h3><div><br></div><div><span style=\"color: rgb(0, 0, 0); background-color: transparent;\">Prismforce is a Vertical SaaS company revolutionizing the Talent Supply Chain for global Technology, R&amp;D/Engineering, and IT Services companies. Our AI-powered product suite enhances business performance by enabling operational flexibility, accelerating decision-making, and boosting profitability. Our mission is to become the leading industry cloud/SaaS platform for tech services and talent organizations worldwide.</span></div><div><br></div><h3><strong style=\"color: rgb(0, 0, 0); background-color: tran",
+  "departmentIdentifier": "bdc298e7-b9f5-4da3-990a-4dd3aaf5c7fb",
+  "departmentName": "Backend",
+  "excerpt": "About PrismforcePrismforce is a Vertical SaaS company revolutionizing the Talent Supply Chain for gl",
+  "jobLocations": [
+   {
+    "id": 8125,
+    "name": "Kolkata",
+    "city": "Kolkata",
+    "locationIdentifier": "f6f827c7-ccf4-492f-85df-c2ab5fbb21cc"
+   },
+   {
+    "id": 8126,
+    "name": "Mumbai",
+    "city": "Mumbai",
+    "locationIdentifier": "3a50d3e1-80fc-43d6-894a-4fef9a53dc75"
+   },
+   {
+    "id": 8127,
+    "name": "Pune",
+    "city": "Pune",
+    "locationIdentifier": "0d725b22-90e6-4e3c-8677-0c8de86b6b7f"
+   }
+  ],
+  "jobType": 2,
+  "experience": "5-7 years",
+  "salaryRange": {
+   "currency": "INR",
+   "salaryPeriod": 0,
+   "cultureInfo": "en-IN"
+  },
+  "salaryRangeFormat": "",
+  "publishedOn": "2026-09-22T06:35:49.573Z",
+  "publishedSinceDays": 88,
+  "skillNames": []
+ },
+ {
+  "id": 158793,
+  "title": "Sales Development Representative (SDR) – Enterprise SaaS India",
+  "description": "<div><strong>About the Role</strong></div><div>We are looking for a driven and ambitious Sales Development Representative (SDR) to join our Enterprise Sales team and build a strong pipeline of qualified opportunities across the Indian market. As an SDR, you will identify and engage decision-makers within mid-market and enterprise organizations, understand their business challenges, and create qualified opportunities for the sales team. This role is ideal for someone who enjoys B2B SaaS sales, outbound prospecting, consultative conversations, and working with enterprise customers.</div><div><strong>What You’ll Do</strong></div><div><strong>Enterprise Prospecting &amp; Lead Generation</strong>",
+  "departmentIdentifier": "eae1aa47-6aad-4ad8-8855-0eb22e668cec",
+  "departmentName": "Selectprism",
+  "excerpt": "About the RoleWe are looking for a driven and ambitious Sales Development Representative (SDR) to jo",
+  "jobLocations": [
+   {
+    "id": 8128,
+    "name": "Remote",
+    "city": "Mumbai",
+    "state": "MH",
+    "countryCode": "IN",
+    "countryName": "India"
+   }
+  ],
+  "jobType": 2,
+  "experience": "2-5 yrs",
+  "salaryRange": {
+   "currency": "INR",
+   "salaryPeriod": 0,
+   "cultureInfo": "en-IN"
+  },
+  "salaryRangeFormat": "",
+  "publishedOn": "2026-08-28T11:54:43.313Z",
+  "publishedSinceDays": 113,
+  "skillNames": []
+ }
+]

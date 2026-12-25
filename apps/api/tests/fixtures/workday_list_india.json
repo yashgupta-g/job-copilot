@@ -1,0 +1,33 @@
+{
+ "total": 3,
+ "jobPostings": [
+  {
+   "title": "Senior SoC Architect, CPU subsystem",
+   "externalPath": "/job/India-Bengaluru/Senior-SoC-Architect--CPU-subsystem_JR2032111",
+   "locationsText": "India, Bengaluru",
+   "postedOn": "Posted Yesterday",
+   "bulletFields": [
+    "JR2032111"
+   ]
+  },
+  {
+   "title": "Principal Network Infrastructure Engineer",
+   "externalPath": "/job/India-Remote/Principal-Network-Infrastructure-Engineer_JR2032007",
+   "locationsText": "5 Locations",
+   "postedOn": "Posted Yesterday",
+   "bulletFields": [
+    "JR2032007"
+   ]
+  },
+  {
+   "title": "Partner Business Executive, Global System Integrators",
+   "externalPath": "/job/India-Bengaluru/Partner-Business-Executive--Global-System-Integrators_JR2031532",
+   "locationsText": "India, Bengaluru",
+   "postedOn": "Posted Yesterday",
+   "bulletFields": [
+    "JR2031532"
+   ]
+  }
+ ],
+ "facets": []
+}

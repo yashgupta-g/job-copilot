@@ -1,0 +1,77 @@
+{
+ "id": 50716606,
+ "title": "Ask HN: Who is hiring? (December 2026)",
+ "author": "whoishiring",
+ "created_at": "2026-12-01T16:01:40.000Z",
+ "type": "story",
+ "children": [
+  {
+   "id": 50716636,
+   "author": "offscript",
+   "created_at": "2026-12-01T16:02:53.000Z",
+   "parent_id": 50716606,
+   "story_id": 50716606,
+   "text": "We The Flywheel | Agentic QA Engineer | REMOTE (worldwide) | Contract, hourly, 10-20 h&#x2F;week<p>We run a portfolio of 500+ sites and products, built and maintained with a team of AI agents. We need someone to check that what the agents ship actually works and feels right.<p>You&#x27;ll write the prompts that drive agent-run tests, run end-to-end checks of real user journeys (sign-up, sign-in, forms, checkout), confirm real issues, throw out false alarms, and say plainly when a page looks or feels off. You should be comfortable prompting AI tools for testing and know the difference between unit, integration and end-to-end tests.<p>Everyone completes the same short assessment. No paid trials, no agencies.<p>Apply: <a href=\"https:&#x2F;&#x2F;wetheflywheel.com&#x2F;en&#x2F;careers&#x2F;agentic-qa-engineer&#x2F;?utm_source=hackernews&amp;utm_medium=whoishiring&amp;utm_campaign=hn-2026-12\" rel=\"nofollow\">https:&#x2F;&#x2F;wetheflywheel.com&#x2F;en&#x2F;careers&#x2F;agentic-qa-engineer&#x2F;?ut...</a><p>Other open roles: <a href=\"https:&#x2F;&#x2F;wetheflywheel.com&#x2F;en&#x2F;careers&#x2F;?utm_source=hackernews&amp;utm_medium=whoishiring&amp;utm_campaign=hn-2026-12\" rel=\"nofollow\">https:&#x2F;&#x2F;wetheflywheel.com&#x2F;en&#x2F;careers&#x2F;?utm_source=hackernews&amp;...</a>",
+   "type": "comment",
+   "children": []
+  },
+  {
+   "id": 50717068,
+   "author": "ClearWatt",
+   "created_at": "2026-12-01T16:31:18.000Z",
+   "parent_id": 50716606,
+   "story_id": 50716606,
+   "text": "ClearWatt | Product Engineer | London, UK | ONSITE (in person, not remote) | Full-time | \u00a340k\u2013\u00a360k<p>ClearWatt helps people understand electric vehicles and make confident decisions about them. We build battery health testing, diagnostics and digital products for EV owners, car dealers and enterprise partners.<p>We&#x27;re looking for a Product Engineer who understands customers and cares how products feel to use. Our users range from EV buyers to car dealers testing vehicles on the forecourt. You&#x27;ll find where their journeys confuse or slow people down, then design and ship the fixes. AI does much of the coding now, so we care most about judgment: knowing what to build, how it should work for the person using it, and whether it&#x27;s right once it ships.<p>Small team, direct access to customers and decision-makers. TypeScript, React, Next.js, Python, PostgreSQL helpful but not required.<p>This role is in person at our London office. You need to be based in or able to commute to London, with the right to work in the UK. We can&#x27;t consider remote-only applicants.<p>Apply (we&#x27;d love to see work you&#x27;ve designed or built): <a href=\"https:&#x2F;&#x2F;clearwatt.co.uk&#x2F;careers&#x2F;3?utm_source=hackernews&amp;utm_medium=jobboard\" rel=\"nofollow\">https:&#x2F;&#x2F;clearwatt.co.uk&#x2F;careers&#x2F;3?utm_source=hackernews&amp;utm_...</a>",
+   "type": "comment",
+   "children": []
+  },
+  {
+   "id": 50717107,
+   "author": "PlantingSpace",
+   "created_at": "2026-12-01T16:34:33.000Z",
+   "parent_id": 50716606,
+   "story_id": 50716606,
+   "text": "PlantingSpace | Full-time | Remote (EU time zone) + Quarterly Meet-ups | <a href=\"https:&#x2F;&#x2F;planting.space\" rel=\"nofollow\">https:&#x2F;&#x2F;planting.space</a><p>We&#x27;re building a system that represents domain knowledge as modular probabilistic models \u2014 making analysis rigorous and transparent. Users can connect these models flexibly into larger structures. The system enforces consistency across them, and propagates uncertainty through each step. Our first applications are in finance and scientific research, with use cases ranging from equity valuation and distress monitoring, to particle physics.<p>We&#x27;re hiring for the following openings:<p>* Technical Project Manager<p>* Backend Software Engineer<p>* Analytic Learning Algorithm Researcher<p>* Product Managers and Business Development<p>* Domain Experts - Valuation, Quantitative Default-Probability, or Interest Rate Prediction Models: to collaborate on use cases, from opportunity validation through production<p>Find out more, and apply at: <a href=\"https:&#x2F;&#x2F;planting.space&#x2F;joinus&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;planting.space&#x2F;joinus&#x2F;</a>",
+   "type": "comment",
+   "children": []
+  },
+  {
+   "id": 50719210,
+   "author": "InterviewSparro",
+   "created_at": "2026-12-01T18:47:32.000Z",
+   "parent_id": 50716606,
+   "story_id": 50716606,
+   "text": "InterviewSparrow | Staff Software Engineer (MERN + LangChain) | REMOTE (India) | Full-time | \u20b945-65 LPA<p>We built an AI that runs the first round of a job interview out loud: it asks, listens, follows up on what the candidate said, and quotes the evidence behind every score. It&#x27;s live.<p>You&#x27;d lead a team of 3 engineers across React, Node&#x2F;Express and MongoDB, and own the LLM layer in LangChain (interview flow, rubric scoring, evals).<p>Role and apply: <a href=\"https:&#x2F;&#x2F;interviewsparrow.ai&#x2F;careers&#x2F;staff-software-engineer?utm_source=hackernews&amp;utm_medium=job\" rel=\"nofollow\">https:&#x2F;&#x2F;interviewsparrow.ai&#x2F;careers&#x2F;staff-software-engineer?...</a>",
+   "type": "comment",
+   "children": []
+  },
+  {
+   "id": 50739101,
+   "author": "ananthakumaran",
+   "created_at": "2026-12-03T00:57:12.000Z",
+   "parent_id": 50716606,
+   "story_id": 50716606,
+   "text": "Scripbox | Software Engineer (Backend) | Bangalore, India | ONSITE | Full-time<p>Scripbox (<a href=\"https:&#x2F;&#x2F;scripbox.com\" rel=\"nofollow\">https:&#x2F;&#x2F;scripbox.com</a>) is a digital wealth management company based in India.<p>We are a small engineering team looking for a backend developer with 3\u20136 years of experience. We primarily use Elixir, with some of our older systems written in Ruby. Experience with either language is good to have, but not a requirement. We value strong engineering fundamentals over experience with a specific language or framework.<p>Being a small team, we expect engineers to take end-to-end ownership of what they build. We are looking for someone with strong backend engineering skills and a breadth of knowledge beyond application development, including an understanding of CI&#x2F;CD, monitoring and running systems in production.<p>Job details and application:<p><a href=\"https:&#x2F;&#x2F;scripbox.darwinbox.in&#x2F;ms&#x2F;candidatev2&#x2F;main&#x2F;careers&#x2F;jobDetails&#x2F;a6b001248e13fd?from=all&amp;utm_source=hackernews&amp;utm_medium=job_board\" rel=\"nofollow\">https:&#x2F;&#x2F;scripbox.darwinbox.in&#x2F;ms&#x2F;candidatev2&#x2F;main&#x2F;careers&#x2F;jo...</a>",
+   "type": "comment",
+   "children": []
+  },
+  {
+   "id": 50763415,
+   "author": "Dsuniga14",
+   "created_at": "2026-12-04T16:54:16.000Z",
+   "parent_id": 50716606,
+   "story_id": 50716606,
+   "text": "Oscilar.com | VPE, Manager - AI Agents,Sr&#x2F;Staff Software Engineers, Data Scientist, FDE, PM| REMOTE (US&#x2F;Canada&#x2F;Brazil&#x2F;Poland&#x2F;UK&#x2F;India) Full-time AI Risk Decisioning\u2122 platform that helps organizations manage onboarding, fraud, credit, and compliance risks Open roles: - Vice President of Engineering, Manager of AI Agents, Sr.&#x2F;Staff Analytics &amp; Data Architecture Engineer (US&#x2F;Canada) - Sr.&#x2F;Staff Java Backend Engineer (Brazil&#x2F;Poland&#x2F;India) - Data Scientist (US&#x2F;Canada) - Forward Deployment Engineer (Brazil) - Product Manager AML (US&#x2F;Canada) - Product Manager Device and Behavior (US&#x2F;Canada) apply at: <a href=\"https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;oscilar?utm_source=HackerNews\" rel=\"nofollow\">https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;oscilar?utm_source=HackerNews</a>",
+   "type": "comment",
+   "children": []
+  },
+  {
+   "id": 1,
+   "author": "x",
+   "created_at": "2026-12-01T17:00:00.000Z",
+   "text": "Is this thread only for full-time roles?",
+   "type": "comment",
+   "children": []
+  }
+ ]
+}

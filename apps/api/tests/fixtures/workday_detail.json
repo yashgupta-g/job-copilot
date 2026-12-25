@@ -1,0 +1,37 @@
+{
+ "jobPostingInfo": {
+  "id": "d4b909331b7a100d5ed35a6aa6520000",
+  "title": "Senior SoC Architect, CPU subsystem",
+  "jobDescription": "<p>NVIDIA has continuously reinvented itself. Our invention of the GPU sparked the growth of the PC gaming market, redefined modern computer graphics, and revolutionized parallel computing. Today, research in artificial intelligence is booming worldwide, which calls for highly scalable and massively parallel computation horsepower that NVIDIA GPUs excel. NVIDIA is a &#34;learning machine&#34; that constantly evolves by adapting to new opportunities that are hard to solve, that only we can address, and that matter to the world. This is our life&#39;s work, to amplify human creativity and intelligence. As an NVIDIAN, you&#39;ll be immersed in a diverse, supportive environment where everyone is inspired to do their best work. Come join our diverse team and see how you can make a lasting impac",
+  "location": "India, Bengaluru",
+  "postedOn": "Posted Yesterday",
+  "startDate": "2026-12-18",
+  "timeType": "Full time",
+  "jobReqId": "JR2032111",
+  "jobPostingId": "Senior-SoC-Architect--CPU-subsystem_JR2032111",
+  "jobPostingSiteId": "NVIDIAExternalCareerSite",
+  "country": {
+   "descriptor": "India",
+   "id": "c4f78be1a8f14da0ab49ce1162348a5e"
+  },
+  "canApply": true,
+  "posted": true,
+  "includeResumeParsing": true,
+  "jobRequisitionLocation": {
+   "descriptor": "India, Bengaluru",
+   "country": {
+    "descriptor": "India",
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "alpha2Code": "IN"
+   }
+  },
+  "externalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Bengaluru/Senior-SoC-Architect--CPU-subsystem_JR2032111",
+  "questionnaireId": "2f2764b3a82910064296831695150000"
+ },
+ "hiringOrganization": {
+  "name": "IN01 NVIDIA Graphics Bengaluru",
+  "url": ""
+ },
+ "similarJobs": [],
+ "userAuthenticated": false
+}

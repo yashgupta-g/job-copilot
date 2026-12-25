@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Job Copilot Saver",
+  "version": "0.1.0",
+  "description": "Save the job you are looking at (LinkedIn, Naukri or any job page) to your local Job Copilot. Runs only when you click it.",
+  "action": {
+    "default_title": "Save this job to Job Copilot",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://localhost:8010/*", "http://127.0.0.1:8010/*"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Open the Save job popup"
+    }
+  }
+}

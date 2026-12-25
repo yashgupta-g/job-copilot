@@ -1,0 +1,89 @@
+name: jobcopilot
+
+x-api-env: &api-env
+  env_file: ../.env
+  environment:
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+    DATA_DIR: /data
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    env_file: ../.env
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ../apps/api
+    <<: *api-env
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8010:8000"
+    volumes:
+      - ../data:/data:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    build:
+      context: ../apps/web
+      args:
+        # Baked into the browser bundle: the URL YOUR BROWSER uses to reach the API.
+        NEXT_PUBLIC_API_URL: http://localhost:8010
+    environment:
+      # Used only by server-side code inside the container (localhost there = the container).
+      API_INTERNAL_URL: http://api:8000
+    ports:
+      - "3010:3010"
+    depends_on:
+      api: { condition: service_healthy }
+
+  worker:
+    build: ../apps/api
+    <<: *api-env
+    command: celery -A app.celery_app worker --loglevel=INFO --concurrency=2
+    volumes:
+      - ../data:/data:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  beat:
+    build: ../apps/api
+    <<: *api-env
+    command: celery -A app.celery_app beat --loglevel=INFO --schedule=/tmp/celerybeat-schedule
+    depends_on:
+      redis: { condition: service_healthy }
+
+volumes:
+  postgres_data:
+  redis_data:

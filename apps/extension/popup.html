@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Save to Job Copilot</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <strong>Job Copilot</strong>
+    <span id="api-state" class="muted">checking API…</span>
+  </header>
+
+  <p id="found" class="muted small"></p>
+
+  <form id="form" hidden>
+    <label>Title <input name="title" required minlength="2" maxlength="300" /></label>
+    <label>Company <input name="company" required maxlength="200" /></label>
+    <label>Location <input name="location" maxlength="300" placeholder="e.g. Bengaluru, India (Hybrid)" /></label>
+    <div class="row">
+      <label>Source
+        <select name="source">
+          <option value="linkedin">LinkedIn</option>
+          <option value="naukri">Naukri</option>
+          <option value="web">Other site</option>
+        </select>
+      </label>
+      <label class="grow">Job id <input name="external_id" maxlength="300" placeholder="from the URL" /></label>
+    </div>
+    <label>Description <span class="muted small">(tip: select text on the page first to use it here)</span>
+      <textarea name="description" rows="6" maxlength="60000"></textarea>
+    </label>
+    <fieldset id="people" hidden>
+      <legend>People on this page <span class="muted small">(saved as contacts with the job)</span></legend>
+      <div id="people-list"></div>
+    </fieldset>
+    <p class="muted small url" id="url"></p>
+    <button type="submit" id="save">Save job</button>
+  </form>
+
+  <form id="person-form" hidden>
+    <label>Name <input name="name" required maxlength="200" /></label>
+    <label>Title / headline <input name="title" maxlength="300" /></label>
+    <label>Company <input name="company" maxlength="200" /></label>
+    <div class="row">
+      <label>Who is this
+        <select name="relation">
+          <option value="">Guess from title</option>
+          <option value="recruiter">Recruiter</option>
+          <option value="hr">HR</option>
+          <option value="hiring_manager">Hiring manager</option>
+          <option value="founder">Founder</option>
+          <option value="employee">Employee</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label class="grow">Email <input name="email" type="email" maxlength="320" placeholder="only if shown to you" /></label>
+    </div>
+    <label>Phone <input name="phone" type="tel" maxlength="40" placeholder="only if shown to you" /></label>
+    <p id="contact-hint" class="muted small" hidden></p>
+    <label>Notes <textarea name="notes" rows="2" maxlength="5000"></textarea></label>
+    <p class="muted small url" id="person-url"></p>
+    <button type="submit" id="save-person">Save contact</button>
+  </form>
+
+  <form id="list-form" hidden>
+    <div class="row between">
+      <span id="list-count" class="small"></span>
+      <span class="small"><a href="#" id="list-all">All</a> · <a href="#" id="list-none">None</a></span>
+    </div>
+    <div id="list-people" class="list"></div>
+    <p class="muted small">Only people already loaded on this page. Scroll or go to the next page yourself, then open this again. People saved before are updated, not duplicated.</p>
+    <label class="check"><input type="checkbox" id="list-emails" checked /> Also guess work emails <span class="muted small">(name pattern + company mail server check, never sends anything)</span></label>
+    <button type="submit" id="save-list">Save people</button>
+  </form>
+
+  <div id="result" hidden></div>
+  <p id="error" class="error" hidden></p>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

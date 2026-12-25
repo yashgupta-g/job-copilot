@@ -1,0 +1,155 @@
+{
+ "comments": "Search results come 20 to a page. Pass ?page=2, ?page=3 and so on for more; there is no cursor on search. Cursor pagination (nextCursor) is only on /jobs/api, the browse feed. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+ "updatedAt": 1797426959,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 2358,
+ "jobs": [
+  {
+   "title": "Contract Full-Stack Engineer (Electron, TypeScript)",
+   "excerpt": "We are FlexQ, a two-person team in Mexico City ().",
+   "companyName": "FlexQ",
+   "companySlug": "flexq",
+   "companyLogo": "https://cdn-images.himalayas.app/wnibd2v7nn13burgc7qddh4jo64o",
+   "employmentType": "Contractor",
+   "minSalary": 45,
+   "maxSalary": 60,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -11,
+    -10,
+    -9.5,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    5.75,
+    6,
+    6.5,
+    7,
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    12,
+    12.75,
+    13,
+    14
+   ],
+   "categories": [
+    "Full-Stack-Engineer-(Node.Js-TypeScript)",
+    "Full-Stack-Developer-(Node.Js-TypeScript)",
+    "Full-Stack-Engineer-(TypeScript-Angular-Node)",
+    "Full-Stack-Engineer-(Angular-React-Node.Js)",
+    "Full-Stack-Engineer-React-Node.Js",
+    "Full-Stack-Developer-(Angular-Node)",
+    "Full-Stack-JavaScript-Engineer",
+    "Full-Stack-Engineer",
+    "Full-Stack-Developer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>We are FlexQ, a two-person team in Mexico City (). We build a desktop copilot for live calls: it runs on your own machine, keeps the context you give it, a resume and a job description or a project folder, and shows short hints in an overlay while you speak. It doesn't join the call as a bot. People use it for interviews and for work calls.</p><p>We ship for macOS and Windows on a two-person budget, and that is the problem we are hiring against. One platform gets the care, the other gets what is left over, and every release is manual. We want a contractor to change that with us.</p><p>The w",
+   "pubDate": 1797383644,
+   "expiryDate": 1799652121,
+   "applicationLink": "https://himalayas.app/companies/flexq/jobs/contract-full-stack-engineer-electron-typescript?utm_source=api",
+   "guid": "https://himalayas.app/companies/flexq/jobs/contract-full-stack-engineer-electron-typescript"
+  },
+  {
+   "title": "Web Scraping Specialist",
+   "excerpt": "Position Overview: We are seeking a highly skilled Web Scraping Architect to join our team.",
+   "companyName": "Hypersonix",
+   "companySlug": "hypersonix",
+   "companyLogo": "https://cdn-images.himalayas.app/ggulczkceggdx84aizt64elpacbu",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Web-Scraping-Specialist",
+    "Data-Engineer",
+    "Software-Engineer",
+    "Data-Analyst",
+    "Data-Scientist"
+   ],
+   "parentCategories": [
+    "Data Science",
+    "Developer"
+   ],
+   "description": "<p>Position Overview:</p><p>We are seeking a highly skilled Web Scraping Architect to join our team. The successful candidate will be responsible for designing, implementing, and maintaining web scraping processes to gather data from various online sources efficiently and accurately. As a Web Scraping Specialist, you will play a crucial role in collecting data for competitor analysis, and other business intelligence purposes.</p><p>Responsibilities:</p><ul>\n<li>Scalability/Performance: Lead and provide expertise in scraping at scale e-commerce marketplaces.</li>\n<li>Data Source Identification:",
+   "pubDate": 1797426959,
+   "expiryDate": 1802610958,
+   "applicationLink": "https://himalayas.app/companies/hypersonix/jobs/web-scraping-specialist-8637397829?utm_source=api",
+   "guid": "https://himalayas.app/companies/hypersonix/jobs/web-scraping-specialist-8637397829"
+  },
+  {
+   "title": "Senior AI Engineer (LLM Inference & Fine-Tuning)",
+   "excerpt": "Applied AI Engineer with 3+ years of experience in core machine learning, model training, fine-tuning, and production deployment, building scalable AI systems and LLM-powered applications.",
+   "companyName": "ClanX",
+   "companySlug": "clanx",
+   "companyLogo": "https://cdn-images.himalayas.app/5tk07icnfgfnykt1tt6allok65k0",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "AI-Engineer",
+    "Machine-Learning-Engineer",
+    "Applied-AI-Engineer",
+    "LLM-Engineer"
+   ],
+   "parentCategories": [
+    "Data Science"
+   ],
+   "description": "<p>Applied AI Engineer with 3+ years of experience in core machine learning, model training, fine-tuning, and production deployment, building scalable AI systems and LLM-powered applications.</p><h3>Company Details</h3><p>Conqr AI is an early-stage startup building AI solutions for regulated, document-heavy professional workflows. The company focuses on privacy, security, reliability, and delivering high-impact AI products for enterprise users.</p><p>Website: </p><h3>Requirements</h3><ul>\n<li>3+ years of overall experience as an AI/ML Engineer.</li>\n<li>Strong hands-on experience with LLM infe",
+   "pubDate": 1797425571,
+   "expiryDate": 1802609570,
+   "applicationLink": "https://himalayas.app/companies/clanx/jobs/senior-ai-engineer-llm-inference-fine-tuning?utm_source=api",
+   "guid": "https://himalayas.app/companies/clanx/jobs/senior-ai-engineer-llm-inference-fine-tuning"
+  }
+ ]
+}

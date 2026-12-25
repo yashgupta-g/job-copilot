@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/*
+ * Job Copilot theme. Calm, light and editorial:
+ *
+ * - Primary actions are ink (black pill, white text), not colour.
+ * - `primary-ink` is the single cobalt accent. Use it sparingly: the active
+ *   nav icon, focus rings, a progress bar, one status dot.
+ * - `loss` / `loss-soft` are for errors only. There is no decorative green.
+ * - Soft grey canvas with white, hairline-ringed rounded cards.
+ *
+ * Raw colour values live only in this file. Components use the semantic
+ * Tailwind classes below (`bg-card`, `text-muted-foreground`, ...).
+ */
+:root {
+  --background: #f7f7f9;
+  --foreground: #0b0b0c;
+  --body: #3b3b40;
+  --card: #ffffff;
+  --card-foreground: #0b0b0c;
+  --primary: #0b0b0c;
+  --primary-foreground: #ffffff;
+  --primary-ink: #2e4bf5;
+  --secondary: #ebebef;
+  --muted: #f0f0f3;
+  --muted-foreground: #68686f;
+  --placeholder: #a6a6ad;
+  --accent: #e9edff;
+  --accent-foreground: #1a2cc4;
+  --loss: #e0484d;
+  --loss-ink: #b42a30;
+  --loss-soft: #fdecec;
+  --warning-ink: #9a4a12;
+  --border: rgba(11, 11, 12, 0.08);
+  --input: rgba(11, 11, 12, 0.14);
+  --ring: #2e4bf5;
+  --radius: 0.75rem;
+}
+
+/* Layered, neutral shadows (never coloured) and the type stacks. */
+@theme {
+  --shadow-card: 0 1px 2px rgba(11, 11, 12, 0.04), 0 2px 8px -2px rgba(11, 11, 12, 0.06);
+  --shadow-lift: 0 2px 4px rgba(11, 11, 12, 0.04), 0 12px 24px -8px rgba(11, 11, 12, 0.12);
+  --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-body: var(--body);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-ink: var(--primary-ink);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-placeholder: var(--placeholder);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-loss: var(--loss);
+  --color-loss-ink: var(--loss-ink);
+  --color-loss-soft: var(--loss-soft);
+  --color-warning-ink: var(--warning-ink);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--foreground);
+    color: var(--card);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Page title in the app: medium weight, tight tracking, never bold. */
+  .page-title {
+    @apply text-[28px] leading-tight font-medium tracking-[-0.035em] sm:text-[32px];
+  }
+
+  /* White rounded card with a hairline ring and a soft shadow. */
+  .surface {
+    @apply rounded-2xl bg-card text-card-foreground shadow-card ring-1 ring-foreground/[0.07];
+  }
+
+  /* Pill field used by search, selects and inputs. */
+  .field {
+    @apply h-10 rounded-xl border border-input bg-card px-3.5 text-[14px] text-foreground shadow-xs outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-placeholder focus:border-ring focus:ring-4 focus:ring-accent;
+  }
+
+  /* Pill buttons. Primary is ink; outline is a white pill with a hairline. */
+  .btn {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-medium whitespace-nowrap transition-[transform,box-shadow,background-color,border-color,opacity] duration-200 select-none disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-foreground shadow-xs hover:-translate-y-px hover:shadow-lift;
+  }
+  .btn-outline {
+    @apply border border-input bg-card text-foreground shadow-xs hover:border-foreground/30;
+  }
+  .btn-sm {
+    @apply h-8 px-3 text-[13px];
+  }
+  .btn-icon {
+    @apply inline-grid size-8 shrink-0 place-items-center rounded-full bg-transparent text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground;
+  }
+
+  /* Chips and badges are pills. */
+  .chip {
+    @apply inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium whitespace-nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--input) padding-box;
+}

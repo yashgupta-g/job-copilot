@@ -1,0 +1,166 @@
+{
+ "total": 2000,
+ "jobPostings": [
+  {
+   "title": "Senior Software Developer",
+   "externalPath": "/job/Germany-Remote/Senior-Software-Developer_JR2022425",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR2022425"
+   ]
+  },
+  {
+   "title": "Senior Hardware Systems Test Engineer",
+   "externalPath": "/job/US-CA-Santa-Clara/Senior-Hardware-Systems-Engineer_JR2016589",
+   "locationsText": "US, CA, Santa Clara",
+   "postedOn": "Posted Yesterday",
+   "bulletFields": [
+    "JR2016589"
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "facetParameter": "jobFamilyGroup",
+   "descriptor": "Job Category",
+   "values": [
+    {
+     "descriptor": "Engineering",
+     "id": "0c40f6bd1d8f10ae43ffaefd46dc7e78",
+     "count": 1584
+    },
+    {
+     "descriptor": "Sales",
+     "id": "0c40f6bd1d8f10ae43ffcac5bbec7e90",
+     "count": 293
+    },
+    {
+     "descriptor": "Univ Employment",
+     "id": "0c40f6bd1d8f10ae43ffda1e8d447e94",
+     "count": 244
+    },
+    {
+     "descriptor": "Operations",
+     "id": "0c40f6bd1d8f10ae43ffc3fc7d8c7e8a",
+     "count": 153
+    }
+   ]
+  },
+  {
+   "facetParameter": "workerSubType",
+   "descriptor": "Job Type",
+   "values": [
+    {
+     "descriptor": "Regular Employee",
+     "id": "0c40f6bd1d8f10adf6dae161b1844a15",
+     "count": 2170
+    },
+    {
+     "descriptor": "Intern (Fixed Term)",
+     "id": "0c40f6bd1d8f10adf6dae42e46d44a17",
+     "count": 243
+    },
+    {
+     "descriptor": "Management",
+     "id": "0c40f6bd1d8f10adf6dae2cd57444a16",
+     "count": 194
+    },
+    {
+     "descriptor": "New College Graduate",
+     "id": "ab40a98049581037a3ada55b087049b7",
+     "count": 77
+    }
+   ]
+  },
+  {
+   "facetParameter": "timeType",
+   "descriptor": "Time Type",
+   "values": [
+    {
+     "descriptor": "Full time",
+     "id": "5509c0b5959810ac0029943377d47364",
+     "count": 2684
+    },
+    {
+     "descriptor": "Part time",
+     "id": "5509c0b5959810ac00299430e7947363",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "facetParameter": "locationMainGroup",
+   "values": [
+    {
+     "facetParameter": "locationHierarchy2",
+     "descriptor": "Location Type",
+     "values": [
+      {
+       "descriptor": "Office",
+       "id": "0c3f5f117e9a0101f6422f0fe79d0000",
+       "count": 2516
+      },
+      {
+       "descriptor": "Remote",
+       "id": "0c3f5f117e9a0101f63dc469c3010000",
+       "count": 598
+      }
+     ]
+    },
+    {
+     "facetParameter": "locationHierarchy1",
+     "descriptor": "Locations",
+     "values": [
+      {
+       "descriptor": "India",
+       "id": "2fcb99c455831013ea52b82135ba3266",
+       "count": 230
+      },
+      {
+       "descriptor": "Armenia",
+       "id": "d21cf68980ad0128000fd2c6b107c000",
+       "count": 4
+      },
+      {
+       "descriptor": "Australia",
+       "id": "2fcb99c455831013ea528dce556b3224",
+       "count": 15
+      }
+     ]
+    },
+    {
+     "facetParameter": "locations",
+     "descriptor": "Sites",
+     "values": [
+      {
+       "descriptor": "India, Bengaluru",
+       "id": "91336993fab910af6d6fb9748af4c1df",
+       "count": 178
+      },
+      {
+       "descriptor": "India, Gurugram",
+       "id": "f28ae3c49d2601aff203e114d301695f",
+       "count": 7
+      },
+      {
+       "descriptor": "India, Hyderabad",
+       "id": "91336993fab910af6d6fb2be0974c1d0",
+       "count": 29
+      },
+      {
+       "descriptor": "Armenia, Remote",
+       "id": "d21cf68980ad01f2f9f0b1bdb5075e07",
+       "count": 1
+      },
+      {
+       "descriptor": "Armenia, Yerevan",
+       "id": "c0ed409f79231000eaff724467330000",
+       "count": 4
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
